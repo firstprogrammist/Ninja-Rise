@@ -1,2 +1,0 @@
-# Ninja-Rise
-Ninja Rise
