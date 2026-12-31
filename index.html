@@ -1935,7 +1935,7 @@ async function boot(){
  checkSeasonReset();
  refreshTop();renderDaily();renderBoosts();renderSkins();renderAchievements();renderSettings();
  renderDailyQuest();renderWanderer();renderWinterCard();updateDailyBadge();renderStarsShop();
- resizeCanvas();drawAttract();
+ resizeCanvas();drawAttract();initAdsGram();
  if(data.music) MusicPlayer.play('menu');
  if(tg?.BackButton){try{tg.BackButton.show();tg.BackButton.onClick(()=>{if(game.running)togglePause();else setTab('game')})}catch(e){}}
 }
