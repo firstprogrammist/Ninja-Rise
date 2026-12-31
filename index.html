@@ -450,8 +450,8 @@ const LeaderboardAPI = {
   async submitScore(score, trophies) {
     const uid = data.playerId;
     if (!uid) return;
-    // базовая защита от явного читерства
     if (score > 50000 || trophies > 5000) return;
+
     const entry = {
       name: data.playerName || 'Ниндзя',
       score: Math.floor(score),
@@ -459,30 +459,34 @@ const LeaderboardAPI = {
       skin: data.activeSkin || 'classic',
       date: Date.now()
     };
+
     try {
-      await fetch(`${this.base()}/height/${uid}.json`, {
-        method: 'PUT', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(entry)
-      });
-      await fetch(`${this.base()}/trophies/${uid}.json`, {
-        method: 'PUT', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(entry)
-      });
-    } catch(e) { console.warn('submitScore error', e); }
+      // Читаем текущие записи
+      const [hRes, tRes] = await Promise.all([
+        fetch(`${this.base()}/height/${uid}.json`),
+        fetch(`${this.base()}/trophies/${uid}.json`)
+      ]);
+      const oldH = await hRes.json();
+      const oldT = await tRes.json();
+
+      // Высота — пишем только если новый рекорд лучше
+      if (!oldH || entry.score > (oldH.score || 0)) {
+        await fetch(`${this.base()}/height/${uid}.json`, {
+          method: 'PUT', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(entry)
+        });
+      }
+      // Кубки — пишем только если больше (накопительная логика)
+      if (!oldT || entry.trophies > (oldT.trophies || 0)) {
+        await fetch(`${this.base()}/trophies/${uid}.json`, {
+          method: 'PUT', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(entry)
+        });
+      }
+    } catch (e) {
+      console.warn('submitScore error', e);
+    }
   },
-  async fetchTop(tab) {
-    const branch = tab === 'trophies' ? 'trophies' : 'height';
-    const field = tab === 'trophies' ? 'trophies' : 'score';
-    try {
-      const res = await fetch(`${this.base()}/${branch}.json`);
-      const json = await res.json();
-      if (!json) return [];
-      const arr = Object.values(json);
-      arr.sort((a, b) => (b[field] || 0) - (a[field] || 0));
-      return arr.slice(0, 10);
-    } catch(e) { console.warn('fetchTop error', e); return []; }
-  }
-};
 
 /* =========================================================
    SKINS (20)
