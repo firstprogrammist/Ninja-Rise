@@ -15,12 +15,13 @@ html,body{margin:0;width:100%;height:100%;overflow:hidden;background:var(--bg);c
 body{background:radial-gradient(ellipse at 50% 0%,#281013 0,#0a0a0a 58%);user-select:none}
 button{font:inherit;color:inherit;border:0;cursor:pointer}
 #app{position:relative;width:100%;height:100dvh;max-width:620px;margin:auto;overflow:hidden;padding-top:var(--safe-top);padding-bottom:calc(var(--safe-bottom) + 72px)}
-.topbar{height:56px;display:flex;align-items:center;justify-content:space-between;padding:0 16px;position:relative;z-index:5}
-.brand{font:10px var(--pixel);letter-spacing:-.7px;color:var(--yellow);text-shadow:2px 2px var(--red)}
+.topbar{height:56px;display:flex;align-items:center;justify-content:space-between;padding:0 16px;position:relative;z-index:5;gap:6px}
+.brand{font:10px var(--pixel);letter-spacing:-.7px;color:var(--yellow);text-shadow:2px 2px var(--red);flex-shrink:0}
 .brand span{color:var(--white)}
-.coin-hud{display:flex;align-items:center;gap:8px;background:#1a1112;border:2px solid var(--red);padding:6px 12px 6px 8px;clip-path:polygon(6px 0,100% 0,100% calc(100% - 6px),calc(100% - 6px) 100%,0 100%,0 6px)}
-.coin-hud svg{width:24px;height:24px;flex-shrink:0}
-.coin-hud .coin-num{font:14px var(--pixel);color:var(--yellow);letter-spacing:.5px;text-shadow:1px 1px #000;line-height:1}
+.coin-hud{display:flex;align-items:center;gap:5px;background:#1a1112;border:2px solid var(--red);padding:5px 9px 5px 7px;clip-path:polygon(6px 0,100% 0,100% calc(100% - 6px),calc(100% - 6px) 100%,0 100%,0 6px)}
+.coin-hud.trophy{border-color:var(--yellow)}
+.coin-hud svg{width:18px;height:18px;flex-shrink:0}
+.coin-hud .coin-num{font:11px var(--pixel);color:var(--yellow);letter-spacing:.5px;text-shadow:1px 1px #000;line-height:1}
 .icon-btn{width:38px;height:38px;background:#1a1112;border:1px solid var(--red);color:var(--yellow);display:grid;place-items:center;clip-path:polygon(5px 0,100% 0,100% calc(100% - 5px),calc(100% - 5px) 100%,0 100%,0 5px);padding:0}
 .icon-btn svg{width:20px;height:20px;display:block}
 .icon-btn:active,.pixel-btn:active{transform:translateY(2px);filter:brightness(1.25)}
@@ -50,7 +51,6 @@ main{height:calc(100% - 56px);position:relative;overflow:hidden}
 .hud-chip .lives-row{display:flex;align-items:center;gap:3px;margin-top:3px;justify-content:flex-end}
 .hud-chip .lives-row svg{width:14px;height:14px}
 .hud-chip .lives-row span{color:#fff;font-size:10px;font-family:var(--pixel)}
-/* Рейтинг-кнопка вместо комбо */
 .hud-btn{background:#100d0e;border:1px solid #67232c;padding:8px 10px;font:8px var(--pixel);color:var(--yellow);line-height:1.7;min-width:76px;text-align:center;position:relative}
 .hud-btn:active{transform:translateY(2px);filter:brightness(1.25)}
 .hud-btn .hud-btn-label{display:block;color:var(--yellow);font-size:8px;letter-spacing:.5px}
@@ -96,7 +96,6 @@ main{height:calc(100% - 56px);position:relative;overflow:hidden}
 .day{background:#100d0e;border:1px solid #54232a;text-align:center;padding:9px 2px;color:#a99b8f;font-size:12px}
 .day b{display:block;font:8px var(--pixel);color:var(--yellow);margin-top:7px}
 .day.claimed{background:#2b1718;border-color:var(--yellow);color:#fff}
-
 .winter-card{position:relative;overflow:hidden;background:linear-gradient(145deg,#0c1a2a,#101624 60%,#1a0a12);border:2px solid #7ac8ff;padding:14px 14px 14px;margin-bottom:12px;box-shadow:inset 0 0 0 2px #0a0a0a,4px 4px 0 #070707,0 0 18px #7ac8ff33}
 .winter-card:before,.winter-card:after{content:"";position:absolute;width:22px;height:22px;background:radial-gradient(circle,#fff 0 30%,transparent 31%);filter:drop-shadow(0 0 3px #7ac8ff);opacity:.7;pointer-events:none}
 .winter-card:before{top:-8px;left:-8px;transform:rotate(45deg)}
@@ -109,7 +108,6 @@ main{height:calc(100% - 56px);position:relative;overflow:hidden}
 .snow-fall{position:absolute;inset:0;pointer-events:none;overflow:hidden}
 .snow-fall i{position:absolute;width:4px;height:4px;background:#fff;border-radius:50%;opacity:.7;animation:snowDown linear infinite}
 @keyframes snowDown{from{transform:translateY(-10px)}to{transform:translateY(120px);opacity:0}}
-
 .wanderer-card{background:linear-gradient(145deg,#0c1a2a,#111624);border:1px solid #3a6a9a;padding:12px;margin-bottom:12px;position:relative;box-shadow:inset 0 0 0 2px #0a0a0a,4px 4px 0 #070707}
 .wanderer-card:before{content:"";position:absolute;left:-1px;top:-1px;width:9px;height:9px;border-top:2px solid #7ac8ff;border-left:2px solid #7ac8ff}
 .wanderer-head{display:flex;align-items:center;gap:10px;margin-bottom:10px}
@@ -121,14 +119,12 @@ main{height:calc(100% - 56px);position:relative;overflow:hidden}
 .wanderer-btn:active{transform:translateY(2px);filter:brightness(1.25)}
 .wanderer-btn:disabled{opacity:.5;filter:grayscale(.5);cursor:not-allowed}
 .wanderer-timer{font:8px var(--pixel);color:#7ac8ff;text-align:center;margin-top:6px}
-
 .quest-card{background:linear-gradient(145deg,#1b1415,#111);border:1px solid #55232a;padding:12px;margin-bottom:12px;position:relative;box-shadow:inset 0 0 0 2px #0a0a0a,4px 4px 0 #070707}
 .quest-card:before{content:"";position:absolute;left:-1px;top:-1px;width:9px;height:9px;border-top:2px solid var(--yellow);border-left:2px solid var(--yellow)}
 .quest-head{font:9px var(--pixel);color:var(--yellow);margin-bottom:8px}
 .quest-name{font-size:15px;color:#fff;margin-bottom:8px}
 .quest-row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:8px}
 .quest-progress-text{font-size:12px;color:var(--muted)}
-
 .boxes-header{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:8px 0 12px}
 .boxes-header .pixel-title{margin:0}
 .boxes-info-btn{width:34px;height:34px;background:#1a1112;border:2px solid var(--yellow);color:var(--yellow);display:grid;place-items:center;clip-path:polygon(5px 0,100% 0,100% calc(100% - 5px),calc(100% - 5px) 100%,0 100%,0 5px);padding:0;font:14px var(--pixel);flex-shrink:0}
@@ -139,7 +135,6 @@ main{height:calc(100% - 56px);position:relative;overflow:hidden}
 .box-choice .crate svg{width:40px;height:40px}
 .box-choice strong{display:block;font:7px var(--pixel);color:var(--yellow);line-height:1.8;margin:6px 0}
 .box-choice small{font-size:12px;color:#a99b8f}
-/* Магазин звёзд */
 .stars-grid{display:grid;grid-template-columns:1fr;gap:8px}
 .stars-card{display:flex;align-items:center;gap:12px;background:linear-gradient(145deg,#1a1a2a,#0e0e1a);border:1px solid #4a4a8a;padding:12px;position:relative;box-shadow:inset 0 0 0 2px #0a0a0a,4px 4px 0 #070707}
 .stars-card:before{content:"";position:absolute;left:-1px;top:-1px;width:9px;height:9px;border-top:2px solid #FFD60A;border-left:2px solid #FFD60A}
@@ -152,8 +147,6 @@ main{height:calc(100% - 56px);position:relative;overflow:hidden}
 .stars-card .stars-buy:active{transform:translateY(2px);box-shadow:0 1px 0 #785100}
 .stars-card .stars-buy svg{width:14px;height:14px}
 .stars-card .stars-buy:disabled{opacity:.4;filter:grayscale(.8)}
-
-/* Модалки */
 .modal-backdrop{position:fixed;inset:0;z-index:50;background:#000000d9;display:none;align-items:center;justify-content:center;padding:20px}
 .modal-backdrop.show{display:flex}
 .modal-card{width:100%;max-width:380px;max-height:80vh;overflow-y:auto;background:#151013;border:2px solid var(--yellow);box-shadow:0 0 0 4px #090909,0 0 35px #FFD60A55;padding:18px 16px}
@@ -163,7 +156,6 @@ main{height:calc(100% - 56px);position:relative;overflow:hidden}
 .chance-box .ch-row{display:flex;justify-content:space-between;font-size:13px;padding:3px 0;border-bottom:1px dashed #2a1a1c}
 .chance-box .ch-row:last-child{border-bottom:0}
 .chance-box .ch-rarity{font-family:var(--pixel);font-size:8px}
-/* Лидерборд */
 .lb-row{display:flex;align-items:center;gap:10px;padding:8px 10px;border-bottom:1px dashed #2a1a1c;font-size:13px}
 .lb-row:last-child{border-bottom:0}
 .lb-rank{font:9px var(--pixel);color:var(--yellow);min-width:32px}
@@ -179,7 +171,6 @@ main{height:calc(100% - 56px);position:relative;overflow:hidden}
 .lb-tabs{display:flex;gap:6px;margin-bottom:12px}
 .lb-tab{flex:1;background:#171111;border:1px solid #55232a;color:#897c78;padding:8px;font:8px var(--pixel);text-align:center}
 .lb-tab.active{background:#1d1718;color:var(--yellow);border-color:var(--yellow)}
-
 .roulette{overflow:hidden;position:relative;height:112px;background:#0b0909;border:2px solid var(--yellow);margin:12px 0}
 .roulette.winter{border-color:#7ac8ff;background:linear-gradient(180deg,#0a1a2a,#0a0a15)}
 .roulette-track{height:100%;display:flex;align-items:center;gap:5px;transform:translateX(0);will-change:transform}
@@ -229,10 +220,10 @@ main{height:calc(100% - 56px);position:relative;overflow:hidden}
 <body>
 <div id="app">
  <header class="topbar">
-  <div class="brand">NINJA <span>RISE</span> <small style="font:7px var(--body);color:#e63946"> // SHADOW JUMP</small></div>
-  <div class="coin-hud" id="coinHud">
-   <span id="topCoinIcon"></span>
-   <span class="coin-num" id="topCoins">0</span>
+  <div class="brand">NINJA <span>RISE</span></div>
+  <div style="display:flex;gap:5px;align-items:center">
+   <div class="coin-hud" id="coinHud"><span id="topCoinIcon"></span><span class="coin-num" id="topCoins">0</span></div>
+   <div class="coin-hud trophy"><span id="topTrophyIcon"></span><span class="coin-num" id="topTrophies">0</span></div>
   </div>
  </header>
  <main>
@@ -270,16 +261,12 @@ main{height:calc(100% - 56px);position:relative;overflow:hidden}
    <div class="wanderer-card" id="wandererCard">
     <div class="wanderer-head">
      <div class="wanderer-icon" data-ic="wandererChest"></div>
-     <div class="wanderer-info">
-      <div class="wanderer-name">СУНДУК СТРАННИКА</div>
-      <div class="wanderer-desc">Бесплатно раз в 10 минут</div>
-     </div>
+     <div class="wanderer-info"><div class="wanderer-name">СУНДУК СТРАННИКА</div><div class="wanderer-desc">Бесплатно раз в 10 минут</div></div>
     </div>
     <button class="wanderer-btn" id="wandererOpenBtn">ОТКРЫТЬ СУНДУК</button>
     <div class="wanderer-timer" id="wandererTimer"></div>
    </div>
    <div class="panel" id="wandererRoulettePanel" hidden><div class="stat">РУЛЕТКА СУНДУКА</div><div class="roulette winter"><div class="roulette-marker"></div><div class="roulette-track" id="wandererTrack"></div></div><div id="wandererResult" class="subtle" style="text-align:center">Крутим...</div></div>
-
    <h1 class="pixel-title"><span data-ic="gift"></span>ЕЖЕДНЕВНЫЙ ВХОД</h1>
    <div class="panel">
     <div class="row"><div><div class="stat">ТВОЯ СЕРИЯ</div><div style="font-size:25px;color:var(--yellow)" id="streakText">0</div></div><div style="text-align:right"><div class="stat">СЛЕДУЮЩАЯ НАГРАДА</div><div class="subtle" id="nextReward">20 монет</div></div></div>
@@ -290,28 +277,19 @@ main{height:calc(100% - 56px);position:relative;overflow:hidden}
     <div class="quest-head">📋 ЕЖЕДНЕВНЫЙ КВЕСТ</div>
     <div class="quest-name" id="questName">—</div>
     <div class="progress"><i id="questProgressBar" style="width:0%"></i></div>
-    <div class="quest-row">
-     <span class="quest-progress-text" id="questProgressText">0 / 0</span>
-     <button class="pixel-btn gold" id="questClaimBtn" style="min-height:36px;padding:8px 14px;font-size:8px">ЗАБРАТЬ</button>
-    </div>
+    <div class="quest-row"><span class="quest-progress-text" id="questProgressText">0 / 0</span><button class="pixel-btn gold" id="questClaimBtn" style="min-height:36px;padding:8px 14px;font-size:8px">ЗАБРАТЬ</button></div>
    </div>
-
-   <!-- МАГАЗИН ЗВЁЗД -->
    <h2 class="pixel-title"><span data-ic="star"></span>КУПИТЬ МОНЕТЫ ЗА ЗВЁЗДЫ</h2>
    <div class="panel">
-    <div class="subtle" style="margin-bottom:10px">Оплата через Telegram Stars — безопасно и быстро. Монеты начислятся сразу после оплаты.</div>
+    <div class="subtle" style="margin-bottom:10px">Оплата через Telegram Stars — безопасно и быстро.</div>
     <div class="stars-grid" id="starsGrid"></div>
    </div>
-
    <h2 class="pixel-title"><span data-ic="bolt"></span>БУСТЫ НА ЗАБЕГ</h2>
    <div class="panel">
     <div class="subtle" style="margin-bottom:10px">Активируются автоматически на следующий забег. Сгорают после Game Over.</div>
     <div class="boost-grid" id="boostGrid"></div>
    </div>
-   <div class="boxes-header">
-    <h2 class="pixel-title"><span data-ic="dice"></span>БОКСЫ СКИНОВ</h2>
-    <button class="boxes-info-btn" id="boxesInfoBtn" aria-label="Шансы">i</button>
-   </div>
+   <div class="boxes-header"><h2 class="pixel-title"><span data-ic="dice"></span>БОКСЫ СКИНОВ</h2><button class="boxes-info-btn" id="boxesInfoBtn" aria-label="Шансы">i</button></div>
    <div class="panel"><div class="subtle">Открой бокс, чтобы получить новый образ. Дубликаты превращаются в монеты.</div><div class="box-grid" style="margin-top:12px">
     <div class="box-choice"><div class="crate" data-ic="crate"></div><strong>ОБЫЧНЫЙ</strong><small>100 монет</small><button class="pixel-btn ghost" data-box="normal" style="margin-top:8px;width:100%;font-size:7px">ОТКРЫТЬ</button></div>
     <div class="box-choice"><div class="crate" data-ic="cratePremium"></div><strong>ПРЕМИУМ</strong><small>500 монет</small><button class="pixel-btn ghost" data-box="premium" style="margin-top:8px;width:100%;font-size:7px">ОТКРЫТЬ</button></div>
@@ -345,7 +323,7 @@ main{height:calc(100% - 56px);position:relative;overflow:hidden}
     </div>
     <div class="promo-msg" id="promoMsg"></div>
    </div>
-   <div class="panel"><div class="stat">ПРОГРЕСС</div><p class="subtle">Данные хранятся в Telegram CloudStorage, если оно доступно, иначе — локально на устройстве.</p><div class="row"><span class="subtle">Версия 2.2.0 • NINJA RISE</span><button class="pixel-btn ghost" id="resetBtn">СБРОСИТЬ</button></div></div>
+   <div class="panel"><div class="stat">ПРОГРЕСС</div><p class="subtle">Данные хранятся в Telegram CloudStorage, если оно доступно, иначе — локально на устройстве.</p><div class="row"><span class="subtle">Версия 3.0.0 • NINJA RISE</span><button class="pixel-btn ghost" id="resetBtn">СБРОСИТЬ</button></div></div>
    <div class="panel"><div class="stat">КАК ИГРАТЬ</div><p class="subtle">Ниндзя автоматически прыгает при касании платформ. Перемещайся влево и вправо, собирай монеты. Не падай за нижнюю границу!</p></div>
   </section>
  </main>
@@ -357,22 +335,14 @@ main{height:calc(100% - 56px);position:relative;overflow:hidden}
   <button class="nav-item" data-tab="settings"><span class="nav-icon" data-ic="nav_set"></span><span class="nav-label">ОПЦИИ</span></button>
  </nav>
 
- <!-- МОДАЛКА ШАНСОВ -->
- <div class="modal-backdrop" id="chancesModal">
-  <div class="modal-card">
-   <h3>ШАНСЫ БОКСОВ</h3>
-   <div id="chancesBody"></div>
-   <button class="pixel-btn gold" id="chancesClose" style="margin-top:14px">ЗАКРЫТЬ</button>
-  </div>
- </div>
+ <div class="modal-backdrop" id="chancesModal"><div class="modal-card"><h3>ШАНСЫ БОКСОВ</h3><div id="chancesBody"></div><button class="pixel-btn gold" id="chancesClose" style="margin-top:14px">ЗАКРЫТЬ</button></div></div>
 
- <!-- МОДАЛКА РЕЙТИНГА -->
  <div class="modal-backdrop" id="leaderboardModal">
   <div class="modal-card">
-   <h3>🏆 РЕЙТИНГ</h3>
+   <h3>🏆 РЕЙТИНГ СЕЗОНА #<span id="lbSeasonNum">1</span></h3>
    <div class="lb-tabs">
-    <button class="lb-tab active" data-lb="local">МОИ ЗАБЕГИ</button>
-    <button class="lb-tab" data-lb="global">ГЛОБАЛЬНЫЙ</button>
+    <button class="lb-tab active" data-lb="trophies">ПО КУБКАМ</button>
+    <button class="lb-tab" data-lb="height">ПО ВЫСОТЕ</button>
    </div>
    <div id="leaderboardBody"></div>
    <button class="pixel-btn gold" id="leaderboardClose" style="margin-top:14px">ЗАКРЫТЬ</button>
@@ -387,6 +357,7 @@ main{height:calc(100% - 56px);position:relative;overflow:hidden}
 
 const ICONS = {
   coin: `<svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="2" y="2" width="12" height="12" fill="#8c5c00"/><rect x="3" y="3" width="10" height="10" fill="#FFD60A"/><rect x="5" y="5" width="6" height="6" fill="#FFC300"/><rect x="7" y="5" width="2" height="6" fill="#231708"/><rect x="4" y="4" width="2" height="2" fill="#fff0a0"/></svg>`,
+  trophyTop: `<svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="4" y="1" width="8" height="6" fill="#FFD60A"/><rect x="2" y="2" width="2" height="3" fill="#FFD60A"/><rect x="12" y="2" width="2" height="3" fill="#FFD60A"/><rect x="6" y="7" width="4" height="2" fill="#FFC300"/><rect x="5" y="9" width="6" height="2" fill="#8c5c00"/><rect x="4" y="11" width="8" height="2" fill="#8c5c00"/></svg>`,
   heart: `<svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="3" y="4" width="10" height="3" fill="#E63946"/><rect x="2" y="6" width="12" height="4" fill="#E63946"/><rect x="3" y="10" width="10" height="2" fill="#E63946"/><rect x="5" y="12" width="6" height="2" fill="#E63946"/><rect x="7" y="14" width="2" height="1" fill="#E63946"/><rect x="4" y="5" width="2" height="2" fill="#ff7b85"/><rect x="5" y="5" width="1" height="1" fill="#fff0dc"/></svg>`,
   gear: `<svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="6" y="1" width="4" height="3" fill="#FFD60A"/><rect x="6" y="12" width="4" height="3" fill="#FFD60A"/><rect x="1" y="6" width="3" height="4" fill="#FFD60A"/><rect x="12" y="6" width="3" height="4" fill="#FFD60A"/><rect x="4" y="4" width="8" height="8" fill="#FFD60A"/><rect x="6" y="6" width="4" height="4" fill="#0A0A0A"/><rect x="7" y="7" width="2" height="2" fill="#E63946"/></svg>`,
   gift: `<svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="2" y="6" width="12" height="8" fill="#E63946"/><rect x="1" y="4" width="14" height="3" fill="#FFD60A"/><rect x="7" y="4" width="2" height="10" fill="#0A0A0A"/><rect x="5" y="2" width="2" height="3" fill="#FFD60A"/><rect x="9" y="2" width="2" height="3" fill="#FFD60A"/><rect x="4" y="7" width="2" height="5" fill="#ff7b55"/></svg>`,
@@ -455,7 +426,66 @@ if (tg) {
 }
 
 /* =========================================================
-   SKINS — 20 штук
+   FIREBASE CONFIG (Realtime Database)
+   ========================================================= */
+const FIREBASE_CONFIG = {
+  apiKey: "AIzaSyAernxgmBqXznmXV0ljtPS8JJ2HBdgNDmM",
+  authDomain: "ninja-rise-79e1e.firebaseapp.com",
+  databaseURL: "https://ninja-rise-79e1e-default-rtdb.firebaseio.com",
+  projectId: "ninja-rise-79e1e",
+  storageBucket: "ninja-rise-79e1e.firebasestorage.app",
+  messagingSenderId: "433146369342",
+  appId: "1:433146369342:web:ddc04a8d66396942bc086f",
+  measurementId: "G-0WJ3THRCN9"
+};
+
+/* =========================================================
+   LEADERBOARD API
+   ========================================================= */
+const LeaderboardAPI = {
+  base() {
+    const season = data.seasonNumber || 1;
+    return `${FIREBASE_CONFIG.databaseURL}/leaderboard/season_${season}`;
+  },
+  async submitScore(score, trophies) {
+    const uid = data.playerId;
+    if (!uid) return;
+    // базовая защита от явного читерства
+    if (score > 50000 || trophies > 5000) return;
+    const entry = {
+      name: data.playerName || 'Ниндзя',
+      score: Math.floor(score),
+      trophies: Math.floor(trophies),
+      skin: data.activeSkin || 'classic',
+      date: Date.now()
+    };
+    try {
+      await fetch(`${this.base()}/height/${uid}.json`, {
+        method: 'PUT', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(entry)
+      });
+      await fetch(`${this.base()}/trophies/${uid}.json`, {
+        method: 'PUT', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(entry)
+      });
+    } catch(e) { console.warn('submitScore error', e); }
+  },
+  async fetchTop(tab) {
+    const branch = tab === 'trophies' ? 'trophies' : 'height';
+    const field = tab === 'trophies' ? 'trophies' : 'score';
+    try {
+      const res = await fetch(`${this.base()}/${branch}.json`);
+      const json = await res.json();
+      if (!json) return [];
+      const arr = Object.values(json);
+      arr.sort((a, b) => (b[field] || 0) - (a[field] || 0));
+      return arr.slice(0, 10);
+    } catch(e) { console.warn('fetchTop error', e); return []; }
+  }
+};
+
+/* =========================================================
+   SKINS (20)
    ========================================================= */
 const SKINS = [
   { id:'classic', name:'Классический', rarity:'common',
@@ -509,6 +539,19 @@ const SKIN_MAP = Object.fromEntries(SKINS.map(s=>[s.id,s]));
 const RARITY_LABEL = {common:'ОБЫЧНЫЙ',uncommon:'НЕОБЫЧНЫЙ',rare:'РЕДКИЙ',epic:'ЭПИЧЕСКИЙ',legendary:'ЛЕГЕНДАРНЫЙ',mythic:'МИФИЧЕСКИЙ'};
 const DUPLICATE_VALUE = {common:10,uncommon:25,rare:50,epic:150,legendary:500,mythic:1500};
 
+const RANKS = [
+  { name:'Новичок',     need:0,    color:'#aaa' },
+  { name:'Воин',        need:50,   color:'#72db86' },
+  { name:'Мастер',      need:200,  color:'#56b8ff' },
+  { name:'Легенда',     need:500,  color:'#c58cff' },
+  { name:'Бессмертный', need:1000, color:'#ff9a39' }
+];
+function getRank(trophies) {
+  let r = RANKS[0];
+  for (const rank of RANKS) if (trophies >= rank.need) r = rank;
+  return r;
+}
+
 const ACHIEVEMENTS = [
  {id:'jump1',name:'Первый прыжок',desc:'Прыгни хотя бы один раз',icon:'ach_jump',goal:1,key:'jumps',reward:10},
  {id:'m100',name:'Новичок',desc:'Достигни высоты 100 метров',icon:'ach_leaf',goal:100,key:'best',reward:20},
@@ -541,7 +584,6 @@ const BOOSTS = [
   { id:'life1',   name:'+1 ЖИЗНЬ',    desc:'Одна доп. жизнь при падении', price:200, icon:'boostLife' }
 ];
 
-/* Магазин звёзд — ЗАГЛУШКИ ссылок. Замени на реальные invoice links из BotFather! */
 const STAR_INVOICES = {
   '1000': { coins:1000, stars:1, url:'https://t.me/$sBzZ7daNqUn_HQAAzu95W3LJBMs' },
   '10000': { coins:10000, stars:5, url:'https://t.me/$OAmFMNaNqUkAHgAAQY36DQiJ0Ck' }
@@ -592,9 +634,12 @@ const DEFAULT = {
  dailyQuest: null,
  ownerLivesBonus: 0,
  ownerPromoLastClaim: 0,
- /* Локальный рейтинг: массив лучших забегов игрока */
- localLeaderboard: [],
- /* Поля для будущего бэкенда */
+ /* КУБКИ и СЕЗОНЫ */
+ seasonNumber: 1,
+ seasonTrophies: 0,
+ seasonBestScore: 0,
+ bestScoreAllTime: 0,
+ lastSeasonReset: 0,
  playerName: null,
  playerId: null
 };
@@ -612,14 +657,11 @@ const Storage = {
   data.unlocked=[...new Set(['classic',...(data.unlocked||[])])];
   data.usedPromos=[...new Set(data.usedPromos||[])];
   data.activeBoosts=[...new Set(data.activeBoosts||[])];
-  data.localLeaderboard = data.localLeaderboard || [];
   if(!SKINS.some(s=>s.id===data.activeSkin && data.unlocked.includes(s.id)))data.activeSkin='classic';
-  // Имя игрока из Telegram
   const u = tg?.initDataUnsafe?.user;
-  if(u){
-    data.playerId = u.id;
-    data.playerName = u.first_name || u.username || ('Ninja' + u.id);
-  }
+  if(u){ data.playerId = u.id; data.playerName = u.first_name || u.username || ('Ninja' + u.id); }
+  // миграция
+  if(!data.bestScoreAllTime) data.bestScoreAllTime = data.best || 0;
  },
  save(){
   clearTimeout(saveTimer);
@@ -639,24 +681,24 @@ const Storage = {
 };
 
 /* =========================================================
-   LEADERBOARD API (заглушка для бэкенда)
-   Если завтра подключишь Firebase — заполни эти 3 функции.
+   SEASON RESET
    ========================================================= */
-const LeaderboardAPI = {
-  async submitScore(score) {
-    // TODO: POST на бэкенд. Пример:
-    // await fetch('https://your-backend.vercel.app/api/score', {
-    //   method: 'POST', body: JSON.stringify({ userId: data.playerId, name: data.playerName, score })
-    // });
-    return true; // заглушка
-  },
-  async fetchGlobalTop() {
-    // TODO: GET с бэкенда. Пример:
-    // const res = await fetch('https://your-backend.vercel.app/api/top10');
-    // return await res.json();
-    return null; // заглушка — глобальный рейтинг недоступен
+function checkSeasonReset() {
+  const nowMs = Date.now();
+  const last = data.lastSeasonReset || 0;
+  const ONE_MONTH = 30 * 24 * 60 * 60 * 1000;
+  if (last && nowMs - last >= ONE_MONTH) {
+    data.seasonNumber = (data.seasonNumber || 1) + 1;
+    data.seasonTrophies = 0;
+    data.seasonBestScore = 0;
+    data.lastSeasonReset = nowMs;
+    Storage.save();
+    setTimeout(()=>toast(`🆕 Новый сезон #${data.seasonNumber}! Кубки сброшены`), 800);
+  } else if (!last) {
+    data.lastSeasonReset = nowMs;
+    Storage.save();
   }
-};
+}
 
 /* =========================================================
    AUDIO
@@ -681,12 +723,7 @@ const AudioFX = {
  spring(){this.tone(320,.1,'square',.03,480)},
  coin(){this.tone(740,.07,'square',.03,320);this.tone(1050,.06,'square',.02,0,.055)},
  hit(){this.tone(150,.12,'sawtooth',.04,-70)},
- fallWhistle(){
-   this.tone(1200,.15,'sine',.04,-400);
-   this.tone(800,.2,'sine',.035,-300,.15);
-   this.tone(500,.25,'sine',.03,-250,.35);
-   this.tone(300,.3,'sine',.025,-150,.6);
- },
+ fallWhistle(){this.tone(1200,.15,'sine',.04,-400);this.tone(800,.2,'sine',.035,-300,.15);this.tone(500,.25,'sine',.03,-250,.35);this.tone(300,.3,'sine',.025,-150,.6)},
  death(){this.tone(300,.15,'sawtooth',.05,-120);this.tone(180,.25,'square',.045,-80,.12);this.tone(90,.4,'triangle',.05,-40,.25)},
  gameOver(){[440,392,349,294,247].forEach((f,i)=>this.tone(f,.22,'square',.04,0,i*.12))},
  bossWin(){[523,659,784,1046,1318].forEach((f,i)=>this.tone(f,.16,'square',.05,0,i*.09))},
@@ -760,7 +797,6 @@ function fmtNum(n){
   if (n < 1000) return String(n);
   return n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
 }
-/* Таймер — всегда в часах и минутах */
 function fmtTime(ms){
   if(ms < 0) ms = 0;
   const totalSec = Math.ceil(ms / 1000);
@@ -779,6 +815,7 @@ function confetti(){
 }
 function refreshTop(){
  $('#topCoins').textContent = fmtNum(data.coins);
+ $('#topTrophies').textContent = fmtNum(data.seasonTrophies || 0);
  $('#hudBest').textContent = data.best + ' м';
 }
 function setTab(tab){
@@ -835,9 +872,6 @@ function renderAchievements(){
  }).join('');
 }
 
-/* =========================================================
-   ЕЖЕДНЕВНЫЙ ВХОД
-   ========================================================= */
 const DAILY_REWARDS = [20,30,40,50,100,200,500];
 function renderDaily(){
  const rewards=DAILY_REWARDS;
@@ -863,14 +897,10 @@ $('#claimDaily').addEventListener('click',()=>{
  toast(`Серия ${data.streak} дней: +${reward} монет`);renderDaily();Storage.save();updateDailyBadge();
 });
 
-/* =========================================================
-   МАГАЗИН ЗВЁЗД
-   ========================================================= */
 function renderStarsShop(){
  const grid = $('#starsGrid');
  grid.innerHTML = '';
- const items = Object.entries(STAR_INVOICES);
- items.forEach(([key, item]) => {
+ Object.entries(STAR_INVOICES).forEach(([key, item]) => {
    const card = document.createElement('div');
    card.className = 'stars-card';
    const ic = document.createElement('div');
@@ -889,38 +919,21 @@ function renderStarsShop(){
 function buyWithStars(key){
  const item = STAR_INVOICES[key];
  if(!item) return;
- if(!tg?.openInvoice){
-   // Fallback для браузера без Telegram
-   toast('Оплата звёздами доступна только в Telegram');
-   return;
- }
+ if(!tg?.openInvoice){ toast('Оплата звёздами только в Telegram'); return; }
  AudioFX.click();
- // Открываем invoice — Telegram сам покажет окно оплаты
  try {
    tg.openInvoice(item.url, (status) => {
      if(status === 'paid'){
-       // Успешная оплата
        addCoins(item.coins);
-       AudioFX.win();
-       confetti();
-       vibrate([30,50,30]);
-       toast(`+${fmtNum(item.coins)} монет! Спасибо за поддержку!`);
+       AudioFX.win(); confetti(); vibrate([30,50,30]);
+       toast(`+${fmtNum(item.coins)} монет! Спасибо!`);
        refreshTop();
-     } else if(status === 'failed'){
-       toast('Оплата не прошла');
-     } else if(status === 'cancelled'){
-       toast('Оплата отменена');
-     }
+     } else if(status === 'failed'){ toast('Оплата не прошла'); }
+     else if(status === 'cancelled'){ toast('Оплата отменена'); }
    });
- } catch(e) {
-   console.warn('openInvoice error', e);
-   toast('Ошибка открытия оплаты');
- }
+ } catch(e) { console.warn('openInvoice error', e); toast('Ошибка оплаты'); }
 }
 
-/* =========================================================
-   ЗИМНЕЕ СОБЫТИЕ
-   ========================================================= */
 function renderWinterCard(){
  $('#winterCounter').textContent = `Открыто сундуков: ${data.wandererChestsOpened||0}`;
  const hasSanta = data.unlocked.includes('santa');
@@ -946,36 +959,23 @@ function renderWinterCard(){
  }
 }
 
-/* =========================================================
-   СУНДУК СТРАННИКА
-   ========================================================= */
 let wandererBusy = false;
 function renderWanderer(){
  const btn = $('#wandererOpenBtn');
  const timer = $('#wandererTimer');
  const elapsed = now() - (data.wandererChestLastOpen || 0);
  const ready = elapsed >= WANDERER_COOLDOWN;
- if(ready){
-   btn.disabled = false;
-   btn.textContent = 'ОТКРЫТЬ СУНДУК';
-   timer.textContent = '';
- } else {
-   btn.disabled = true;
-   btn.textContent = 'ЖДИ...';
-   timer.textContent = `Следующий через ${fmtTime(WANDERER_COOLDOWN - elapsed)}`;
- }
+ if(ready){ btn.disabled = false; btn.textContent = 'ОТКРЫТЬ СУНДУК'; timer.textContent = ''; }
+ else { btn.disabled = true; btn.textContent = 'ЖДИ...'; timer.textContent = `Следующий через ${fmtTime(WANDERER_COOLDOWN - elapsed)}`; }
 }
 function updateWandererTimer(){
  if(currentTabName() !== 'daily') return;
- const timer = $('#wandererTimer');
- const btn = $('#wandererOpenBtn');
+ const timer = $('#wandererTimer'); const btn = $('#wandererOpenBtn');
  if(!timer || !btn) return;
  const elapsed = now() - (data.wandererChestLastOpen || 0);
  if(elapsed >= WANDERER_COOLDOWN){
    if(btn.disabled){ btn.disabled = false; btn.textContent = 'ОТКРЫТЬ СУНДУК'; timer.textContent = ''; }
- } else {
-   timer.textContent = `Следующий через ${fmtTime(WANDERER_COOLDOWN - elapsed)}`;
- }
+ } else { timer.textContent = `Следующий через ${fmtTime(WANDERER_COOLDOWN - elapsed)}`; }
 }
 setInterval(updateWandererTimer, 1000);
 function currentTabName(){
@@ -984,8 +984,7 @@ function currentTabName(){
 }
 function rollWandererPrize(){
  const total = WANDERER_POOL.reduce((s,p)=>s+p.weight, 0);
- let r = Math.random() * total;
- let sum = 0;
+ let r = Math.random() * total; let sum = 0;
  for(const p of WANDERER_POOL){ sum += p.weight; if(r < sum) return p; }
  return WANDERER_POOL[0];
 }
@@ -1000,91 +999,60 @@ function buildWandererStrip(finalPrize){
 function openWandererChest(){
  if(wandererBusy) return;
  const elapsed = now() - (data.wandererChestLastOpen || 0);
- if(elapsed < WANDERER_COOLDOWN){
-   toast('Сундук ещё не готов');
-   return;
- }
+ if(elapsed < WANDERER_COOLDOWN){ toast('Сундук ещё не готов'); return; }
  wandererBusy = true;
- AudioFX.chestOpen();
- vibrate(20);
+ AudioFX.chestOpen(); vibrate(20);
  const prize = rollWandererPrize();
  const isNew = prize.type === 'skin' && !data.unlocked.includes(prize.skinId);
  data.wandererChestLastOpen = now();
  data.wandererChestsOpened = (data.wandererChestsOpened || 0) + 1;
  Storage.save();
- const panel = $('#wandererRoulettePanel');
- panel.hidden = false;
- const track = $('#wandererTrack');
- track.innerHTML = '';
+ const panel = $('#wandererRoulettePanel'); panel.hidden = false;
+ const track = $('#wandererTrack'); track.innerHTML = '';
  const seq = buildWandererStrip(prize);
  seq.forEach(p => {
-   const item = document.createElement('div');
-   item.className = 'roulette-item winter';
+   const item = document.createElement('div'); item.className = 'roulette-item winter';
    if(p.type === 'coins'){
-     const c = document.createElement('canvas');
-     c.width = 48; c.height = 48;
+     const c = document.createElement('canvas'); c.width = 48; c.height = 48;
      drawCoinSprite(c.getContext('2d'), 48);
-     const label = document.createElement('div');
-     label.className = 'coin-label';
-     label.textContent = p.amount + ' 🪙';
+     const label = document.createElement('div'); label.className = 'coin-label'; label.textContent = p.amount + ' 🪙';
      item.append(c, label);
    } else {
-     const c = document.createElement('canvas');
-     c.width = 48; c.height = 48;
+     const c = document.createElement('canvas'); c.width = 48; c.height = 48;
      drawSkin(c.getContext('2d'), SKIN_MAP[p.skinId] || SKINS[0], 48);
-     const label = document.createElement('div');
-     label.className = 'coin-label';
-     label.textContent = '🎄';
+     const label = document.createElement('div'); label.className = 'coin-label'; label.textContent = '🎄';
      item.append(c, label);
    }
    track.append(item);
  });
- track.style.transition = 'none';
- track.style.transform = 'translateX(0)';
+ track.style.transition = 'none'; track.style.transform = 'translateX(0)';
  const target = 25 * 75 + 35 - (panel.clientWidth / 2);
  requestAnimationFrame(() => requestAnimationFrame(() => {
    track.style.transition = 'transform 4.2s cubic-bezier(.08,.72,.08,1)';
    track.style.transform = `translateX(-${target}px)`;
  }));
  let ticks = 0;
- const ticker = setInterval(() => {
-   AudioFX.winterTick();
-   if(++ticks > 24) clearInterval(ticker);
- }, 155);
+ const ticker = setInterval(() => { AudioFX.winterTick(); if(++ticks > 24) clearInterval(ticker); }, 155);
  $('#wandererResult').textContent = 'Крутим...';
  setTimeout(() => {
    if(prize.type === 'coins'){
-     const amt = prize.amount;
-     addCoins(amt);
-     AudioFX.coin();
-     vibrate([15,25,15]);
-     $('#wandererResult').innerHTML = `<b style="color:var(--yellow)">+${amt} монет</b>`;
-     toast(`+${amt} монет из сундука`);
+     addCoins(prize.amount); AudioFX.coin(); vibrate([15,25,15]);
+     $('#wandererResult').innerHTML = `<b style="color:var(--yellow)">+${prize.amount} монет</b>`;
+     toast(`+${prize.amount} монет из сундука`);
    } else {
      if(isNew){
-       data.unlocked.push('santa');
-       Storage.save();
-       AudioFX.santaDrop();
-       vibrate([30,50,30,50,30]);
-       confetti();
+       data.unlocked.push('santa'); Storage.save();
+       AudioFX.santaDrop(); vibrate([30,50,30,50,30]); confetti();
        $('#wandererResult').innerHTML = `🎄 <b style="color:#FFD60A">НОВЫЙ СКИН!</b> — <b style="color:#FF4D82">Дед Мороз-ниндзя</b>`;
        toast('🎄 Дед Мороз-ниндзя получен!');
        checkAchievements();
      } else {
-       addCoins(DUPLICATE_VALUE.mythic);
-       AudioFX.coin();
-       vibrate(30);
+       addCoins(DUPLICATE_VALUE.mythic); AudioFX.coin(); vibrate(30);
        $('#wandererResult').innerHTML = `Дубликат — <b style="color:#FFD60A">+${fmtNum(DUPLICATE_VALUE.mythic)} монет</b>`;
        toast(`Дубликат: +${fmtNum(DUPLICATE_VALUE.mythic)} монет`);
      }
    }
-   Storage.save();
-   refreshTop();
-   renderWanderer();
-   renderWinterCard();
-   renderSkins();
-   updateDailyBadge();
-   /* Рулетка сундука НЕ скрывается автоматически — остаётся до след. клика */
+   Storage.save(); refreshTop(); renderWanderer(); renderWinterCard(); renderSkins(); updateDailyBadge();
    wandererBusy = false;
  }, 4300);
 }
@@ -1092,9 +1060,7 @@ $('#wandererOpenBtn').addEventListener('click', openWandererChest);
 
 function drawCoinSprite(ctx, size){
  const s = size / 16;
- ctx.save();
- ctx.scale(s, s);
- ctx.imageSmoothingEnabled = false;
+ ctx.save(); ctx.scale(s, s); ctx.imageSmoothingEnabled = false;
  ctx.fillStyle = '#8c5c00'; ctx.fillRect(2,2,12,12);
  ctx.fillStyle = '#FFD60A'; ctx.fillRect(3,3,10,10);
  ctx.fillStyle = '#FFC300'; ctx.fillRect(5,5,6,6);
@@ -1103,9 +1069,6 @@ function drawCoinSprite(ctx, size){
  ctx.restore();
 }
 
-/* =========================================================
-   ЕЖЕДНЕВНЫЙ КВЕСТ
-   ========================================================= */
 function todayStr(){
  const d = new Date();
  return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
@@ -1137,23 +1100,15 @@ function renderDailyQuest(){
  $('#questProgressBar').style.width = pct + '%';
  $('#questProgressText').textContent = `${fmtNum(q.progress)} / ${fmtNum(def.goal)}`;
  const btn = $('#questClaimBtn');
- if(q.claimed){
-   btn.disabled = true; btn.textContent = '✓ ПОЛУЧЕНО';
-   btn.classList.remove('gold'); btn.classList.add('ghost');
- } else if(q.progress >= def.goal){
-   btn.disabled = false; btn.textContent = `ЗАБРАТЬ +${def.reward} 💰`;
-   btn.classList.add('gold'); btn.classList.remove('ghost');
- } else {
-   btn.disabled = true; btn.textContent = 'В ПРОЦЕССЕ';
-   btn.classList.remove('gold'); btn.classList.add('ghost');
- }
+ if(q.claimed){ btn.disabled = true; btn.textContent = '✓ ПОЛУЧЕНО'; btn.classList.remove('gold'); btn.classList.add('ghost'); }
+ else if(q.progress >= def.goal){ btn.disabled = false; btn.textContent = `ЗАБРАТЬ +${def.reward} 💰`; btn.classList.add('gold'); btn.classList.remove('ghost'); }
+ else { btn.disabled = true; btn.textContent = 'В ПРОЦЕССЕ'; btn.classList.remove('gold'); btn.classList.add('ghost'); }
 }
 $('#questClaimBtn').addEventListener('click', () => {
  const def = getDailyQuestDef();
  const q = data.dailyQuest;
  if(q.claimed || q.progress < def.goal) return;
- q.claimed = true;
- addCoins(def.reward);
+ q.claimed = true; addCoins(def.reward);
  AudioFX.win(); confetti(); vibrate(30);
  toast(`Квест выполнен: +${def.reward} монет`);
  Storage.save(); renderDailyQuest(); updateDailyBadge();
@@ -1173,54 +1128,39 @@ function updateDailyBadge(){
 }
 setInterval(updateDailyBadge, 5000);
 
-/* =========================================================
-   БУСТЫ
-   ========================================================= */
 function renderBoosts(){
- const grid=$('#boostGrid');
- grid.innerHTML='';
+ const grid=$('#boostGrid'); grid.innerHTML='';
  BOOSTS.forEach(b=>{
   const owned=data.activeBoosts.includes(b.id);
-  const card=document.createElement('div');
-  card.className='boost-card'+(owned?' owned':'');
-  const ic=document.createElement('div');
-  ic.className='boost-ic'; ic.innerHTML=icon(b.icon);
-  const info=document.createElement('div');
-  info.className='boost-info';
+  const card=document.createElement('div'); card.className='boost-card'+(owned?' owned':'');
+  const ic=document.createElement('div'); ic.className='boost-ic'; ic.innerHTML=icon(b.icon);
+  const info=document.createElement('div'); info.className='boost-info';
   info.innerHTML=`<div class="boost-name">${b.name}</div><div class="boost-desc">${b.desc}</div>`;
-  const btn=document.createElement('button');
-  btn.className='boost-buy';
+  const btn=document.createElement('button'); btn.className='boost-buy';
   if(owned){ btn.textContent='АКТИВЕН'; btn.disabled=true; }
   else { btn.textContent=fmtNum(b.price)+' монет'; btn.disabled=data.coins<b.price; }
   btn.addEventListener('click',()=>buyBoost(b.id));
-  card.append(ic,info,btn);
-  grid.appendChild(card);
+  card.append(ic,info,btn); grid.appendChild(card);
  });
 }
 function buyBoost(id){
- const b=BOOSTS.find(x=>x.id===id);
- if(!b)return;
+ const b=BOOSTS.find(x=>x.id===id); if(!b)return;
  if(data.activeBoosts.includes(id)){toast('Уже активен!');return}
  if(data.coins<b.price){toast('Недостаточно монет!');return}
- data.coins-=b.price;
- data.activeBoosts.push(id);
- Storage.save();refreshTop();renderBoosts();
- AudioFX.buy();vibrate(30);
+ data.coins-=b.price; data.activeBoosts.push(id);
+ Storage.save(); refreshTop(); renderBoosts();
+ AudioFX.buy(); vibrate(30);
  toast(`Буст активен: ${b.name}`);
  trackQuest('boost1', 1);
 }
 function hasBoost(id){ return data.activeBoosts.includes(id); }
 
-/* =========================================================
-   ПРОМОКОДЫ
-   ========================================================= */
 function applyPromo(raw){
  const code=String(raw||'').trim().toUpperCase();
  const msg=$('#promoMsg');
  if(!code){msg.textContent='Введи код';msg.className='promo-msg error';return}
  const promo=PROMO_CODES[code];
  if(!promo){msg.textContent='Неверный код';msg.className='promo-msg error';AudioFX.hit();return}
-
  if(promo.type === 'once'){
    if(data.usedPromos.includes(code)){msg.textContent='Код уже использован';msg.className='promo-msg error';return}
    data.usedPromos.push(code);
@@ -1228,33 +1168,24 @@ function applyPromo(raw){
    msg.textContent=`✓ ${promo.label}!`;msg.className='promo-msg success';
  } else if(promo.type === 'daily'){
    const elapsed = now() - (data.ownerPromoLastClaim || 0);
-   if(elapsed < DAY){
-     const left = DAY - elapsed;
-     msg.textContent=`Код можно ввести снова через ${fmtTime(left)}`;
-     msg.className='promo-msg error';
-     return;
-   }
+   if(elapsed < DAY){ msg.textContent=`Код можно ввести снова через ${fmtTime(DAY-elapsed)}`; msg.className='promo-msg error'; return; }
    data.ownerPromoLastClaim = now();
    if(promo.coins) addCoins(promo.coins);
    if(promo.lives){ data.ownerLivesBonus = (data.ownerLivesBonus || 0) + promo.lives; }
-   msg.textContent=`✓ ${promo.label}! (след. через 24ч)`;
-   msg.className='promo-msg success';
+   msg.textContent=`✓ ${promo.label}! (след. через 24ч)`; msg.className='promo-msg success';
  }
- AudioFX.win();confetti();vibrate(40);
+ AudioFX.win(); confetti(); vibrate(40);
  $('#promoInput').value='';
- refreshTop();renderBoosts();
+ refreshTop(); renderBoosts();
 }
 $('#promoBtn').addEventListener('click',()=>applyPromo($('#promoInput').value));
 $('#promoInput').addEventListener('keydown',e=>{if(e.key==='Enter')applyPromo(e.target.value)});
 
-/* =========================================================
-   МОДАЛКА ШАНСОВ
-   ========================================================= */
 function openChancesModal(){
  const body=$('#chancesBody');
  const boxes=[
-  {id:'normal',    title:'ОБЫЧНЫЙ БОКС (100)',      pool:BOX_POOLS.normal},
-  {id:'premium',   title:'ПРЕМИУМ БОКС (500)',      pool:BOX_POOLS.premium},
+  {id:'normal', title:'ОБЫЧНЫЙ БОКС (100)', pool:BOX_POOLS.normal},
+  {id:'premium', title:'ПРЕМИУМ БОКС (500)', pool:BOX_POOLS.premium},
   {id:'legendary', title:'ЛЕГЕНДАРНЫЙ БОКС (1500)', pool:BOX_POOLS.legendary}
  ];
  body.innerHTML = boxes.map(bx=>{
@@ -1271,61 +1202,43 @@ $('#chancesClose').addEventListener('click', ()=>$('#chancesModal').classList.re
 $('#chancesModal').addEventListener('click', e=>{ if(e.target === $('#chancesModal')) $('#chancesModal').classList.remove('show'); });
 
 /* =========================================================
-   ЛИДЕРБОРД (ЛОКАЛЬНЫЙ + ЗАГЛУШКА ГЛОБАЛЬНОГО)
+   LEADERBOARD UI
    ========================================================= */
-let lbTab = 'local';
-function addRunToLeaderboard(score, skinId, coins) {
-  const entry = {
-    score: Math.floor(score),
-    skin: skinId || 'classic',
-    coins: coins || 0,
-    date: now(),
-    name: data.playerName || 'Ниндзя'
-  };
-  data.localLeaderboard.push(entry);
-  data.localLeaderboard.sort((a,b) => b.score - a.score);
-  data.localLeaderboard = data.localLeaderboard.slice(0, 20);
-  Storage.save();
-  // Отправляем на бэкенд, если он есть
-  LeaderboardAPI.submitScore(score).catch(()=>{});
-}
-function renderLeaderboard(){
+let lbTab = 'trophies';
+async function renderLeaderboard(){
  const body = $('#leaderboardBody');
- if(lbTab === 'local'){
-   const list = data.localLeaderboard || [];
-   if(!list.length){
-     body.innerHTML = '<div class="lb-empty">Пока нет забегов.<br>Сыграй и попади в топ!</div>';
-     return;
-   }
-   body.innerHTML = list.slice(0,10).map((entry, i) => {
+ $('#lbSeasonNum').textContent = data.seasonNumber || 1;
+ body.innerHTML = '<div class="lb-empty">Загрузка...</div>';
+ try {
+   const list = await LeaderboardAPI.fetchTop(lbTab);
+   if(!list.length){ body.innerHTML = '<div class="lb-empty">Пока пусто.<br>Сыграй и попади в топ!</div>'; return; }
+   body.innerHTML = list.slice(0, 10).map((entry, i) => {
      const rank = i + 1;
      const rankClass = rank === 1 ? 'gold' : rank === 2 ? 'silver' : rank === 3 ? 'bronze' : '';
-     const dateStr = new Date(entry.date).toLocaleDateString('ru-RU', {day:'2-digit', month:'2-digit'});
+     const val = lbTab === 'trophies' ? `${fmtNum(entry.trophies)} 🏆` : `${fmtNum(entry.score)} м`;
      return `<div class="lb-row">
        <div class="lb-rank ${rankClass}">#${rank}</div>
-       <canvas class="lb-skin" width="28" height="28" data-skin="${entry.skin}"></canvas>
+       <canvas class="lb-skin" width="28" height="28" data-skin="${entry.skin || 'classic'}"></canvas>
        <div class="lb-info">
-         <div class="lb-name">${entry.name}</div>
-         <div class="lb-meta">${dateStr} · ${entry.coins} монет</div>
+         <div class="lb-name">${entry.name || 'Ниндзя'}</div>
+         <div class="lb-meta">Сезон #${data.seasonNumber}</div>
        </div>
-       <div class="lb-score">${fmtNum(entry.score)} м</div>
+       <div class="lb-score">${val}</div>
      </div>`;
    }).join('');
-   // Рисуем мини-спрайты
    body.querySelectorAll('.lb-skin').forEach(c => {
      const skin = SKIN_MAP[c.dataset.skin] || SKINS[0];
-     const cctx = c.getContext('2d');
-     cctx.imageSmoothingEnabled = false;
-     drawSkin(cctx, skin, 28, 0);
+     drawSkin(c.getContext('2d'), skin, 28, 0);
    });
- } else {
-   body.innerHTML = '<div class="lb-empty">Глобальный рейтинг недоступен.<br><br>Для его работы нужен бэкенд<br>(Firebase / Supabase / свой сервер).<br><br>Сейчас работает локальный топ-10<br>твоих лучших забегов.</div>';
+ } catch(e) {
+   console.warn(e);
+   body.innerHTML = '<div class="lb-empty">Не удалось загрузить рейтинг</div>';
  }
 }
 function openLeaderboardModal(){
  $('#leaderboardModal').classList.add('show');
- lbTab = 'local';
- $$('.lb-tab').forEach(t => t.classList.toggle('active', t.dataset.lb === 'local'));
+ lbTab = 'trophies';
+ $$('.lb-tab').forEach(t => t.classList.toggle('active', t.dataset.lb === 'trophies'));
  renderLeaderboard();
 }
 $('#leaderboardBtn').addEventListener('click', openLeaderboardModal);
@@ -1338,12 +1251,11 @@ $$('.lb-tab').forEach(tab => tab.addEventListener('click', () => {
 }));
 
 /* =========================================================
-   БОКСЫ / РУЛЕТКА
+   BOXES
    ========================================================= */
 function rollRarity(boxId){
  const pool=BOX_POOLS[boxId] || BOX_POOLS.normal;
- const n = Math.random()*100;
- let sum = 0;
+ const n = Math.random()*100; let sum = 0;
  for(const p of pool){ sum += p.weight; if(n<sum) return p.rarity; }
  return pool[pool.length-1].rarity;
 }
@@ -1384,14 +1296,10 @@ function openBox(box){
   if(!isNew)refreshTop();
   checkAchievements();Storage.save();renderSkins();
   trackQuest('boxes1', 1);
-  /* Рулетка НЕ скрывается автоматически — остаётся до след. клика */
  },4300);
 }
 $$('[data-box]').forEach(b=>b.addEventListener('click',()=>openBox(b.dataset.box)));
 
-/* =========================================================
-   SKIN RENDERER (без изменений — 20 скинов)
-   ========================================================= */
 function drawSkin(ctx,skin,size=48,frame=0){
  const s=size/32;
  ctx.save();ctx.scale(s,s);ctx.imageSmoothingEnabled=false;
@@ -1401,12 +1309,7 @@ function drawSkin(ctx,skin,size=48,frame=0){
  const has=a=>acc.includes(a);
 
  if(has('darkAura')){ px(2,2,28,28,'#ff003310');px(4,4,24,24,'#ff003320');px(0,10,2,12,'#ff003350');px(30,10,2,12,'#ff003350'); }
- if(has('mythAura')){
-   for(let i=0;i<6;i++){const a=frame*.1+i*Math.PI/3;const r=16+Math.sin(frame*.2+i)*2;
-     const x=Math.round(16+Math.cos(a)*r-1),y=Math.round(16+Math.sin(a)*r-1);
-     px(x,y,2,2,i%2?'#FFD60A':'#FF0033');}
-   px(6,6,20,20,'#FFD60A10');
- }
+ if(has('mythAura')){ for(let i=0;i<6;i++){const a=frame*.1+i*Math.PI/3;const r=16+Math.sin(frame*.2+i)*2; const x=Math.round(16+Math.cos(a)*r-1),y=Math.round(16+Math.sin(a)*r-1); px(x,y,2,2,i%2?'#FFD60A':'#FF0033');} px(6,6,20,20,'#FFD60A10'); }
  if(has('pinkAura')){ px(4,4,24,24,'#FF4D8220');px(6,6,20,20,'#FF4D8215'); }
  if(has('cyberAura')){ px(4,4,24,24,'#00E5FF15');px(0,12,2,8,'#00E5FF40');px(30,12,2,8,'#00E5FF40'); }
  if(has('santaAura')){ px(2,2,28,28,'#FFFFFF10');px(0,10,2,12,'#FFD60A40');px(30,10,2,12,'#FFD60A40'); }
@@ -1421,12 +1324,7 @@ function drawSkin(ctx,skin,size=48,frame=0){
  if(has('fireTrail')){ const t=frame%3;px(22+t*2,23,3,2,'#FFD60A');px(23+t*2,25,2,2,'#FF8A00');px(22+t*2,27,2,2,'#FF0033'); }
  if(has('smokeTrail')){ px(22,24,3,3,'#444');px(24,26,2,2,'#333'); }
  if(has('neonTrail')){ const t = frame % 3; px(22+t*2, 22, 3, 2, '#00E5FF'); px(23+t*2, 24, 2, 2, '#00B0D0'); px(22+t*2, 26, 2, 2, '#007A99'); }
- if(has('rangerCape')){
-   const t = frame % 4;
-   px(20+t, 20, 4, 6, '#8a96a0');
-   px(21+t, 26, 4, 4, '#6a7480');
-   px(22+t, 30, 3, 2, '#4a5460');
- }
+ if(has('rangerCape')){ const t = frame % 4; px(20+t, 20, 4, 6, '#8a96a0'); px(21+t, 26, 4, 4, '#6a7480'); px(22+t, 30, 3, 2, '#4a5460'); }
 
  px(10,27,5,4,'#09090b'); px(19,27,5,4,'#09090b');
  if(has('fireTrail')){ px(10,31,5,1,'#FF8A00'); px(19,31,5,1,'#FF8A00'); }
@@ -1436,9 +1334,8 @@ function drawSkin(ctx,skin,size=48,frame=0){
 
  px(8,23,16,3,bl);
  if(has('beltPouch')){ px(11,23,3,3,'#4d7a2a'); px(12,24,1,1,'#8c5a3a'); }
- if(has('techBelt')){
-   px(10,23,2,2,'#00E5FF'); px(14,23,2,2,'#00E5FF'); px(18,23,2,2,'#00E5FF'); px(22,23,2,2,'#00B0D0');
- } else { px(15,24,2,2,'#090909'); }
+ if(has('techBelt')){ px(10,23,2,2,'#00E5FF'); px(14,23,2,2,'#00E5FF'); px(18,23,2,2,'#00E5FF'); px(22,23,2,2,'#00B0D0'); }
+ else { px(15,24,2,2,'#090909'); }
 
  if(has('sword')){ px(23,17,2,10,'#c0c0c8');px(23,17,2,2,'#ffffff');px(22,15,4,2,'#8c5a3a');px(23,27,2,3,'#4d3a2a'); }
  if(has('shortSword')){ px(23,18,2,7,'#FFD60A'); px(23,18,2,1,'#fff'); px(22,16,4,2,'#8c5a3a'); px(23,25,2,2,'#4d3a2a'); }
@@ -1446,49 +1343,15 @@ function drawSkin(ctx,skin,size=48,frame=0){
  if(has('ghostSword')){ px(23,15,2,11,'#c8b8ff'); px(23,15,2,2,'#ffffff'); px(22,13,4,2,'#9e4bff'); px(23,26,2,3,'#6a3a9a'); px(25,16,1,4,'#c8b8ff80'); px(22,20,1,3,'#c8b8ff80'); }
  if(has('kunai')){ px(23,16,2,8,'#c0c0c8'); px(23,16,2,2,'#ffffff'); px(22,24,4,2,'#FF4D82'); px(23,26,2,2,'#4d3a2a'); }
  if(has('santaBag')){ px(26,20,4,5,'#8B0000'); px(27,19,2,1,'#FFD60A'); px(26,25,4,1,'#4d0000'); }
- if(has('samuraiHelm')){
-   px(3,4,4,4,'#FFD60A'); px(25,4,4,4,'#FFD60A');
-   px(5,2,3,3,'#FFD60A'); px(24,2,3,3,'#FFD60A');
-   px(8,1,16,3,'#2a1a1a'); px(10,0,12,2,'#3a1a1a');
-   px(9,10,14,7,'#8a6a3a'); px(10,11,12,5,'#a7855a');
-   px(11,12,4,2,'#0a0a0a'); px(17,12,4,2,'#0a0a0a');
-   px(12,13,2,1,'#FFD60A'); px(18,13,2,1,'#FFD60A');
- }
- if(has('rangerHelm')){
-   px(7,1,18,6,'#C8D0D8'); px(9,2,14,4,'#B8C0C8');
-   px(7,6,18,2,'#8a96a0');
-   px(9,10,14,4,'#C8D0D8'); px(10,11,12,2,'#E8F0F8');
-   px(11,11,4,1,'#3a5a8a'); px(17,11,4,1,'#3a5a8a');
-   px(12,12,2,1,'#E63946'); px(18,12,2,1,'#E63946');
- }
+ if(has('samuraiHelm')){ px(3,4,4,4,'#FFD60A'); px(25,4,4,4,'#FFD60A'); px(5,2,3,3,'#FFD60A'); px(24,2,3,3,'#FFD60A'); px(8,1,16,3,'#2a1a1a'); px(10,0,12,2,'#3a1a1a'); px(9,10,14,7,'#8a6a3a'); px(10,11,12,5,'#a7855a'); px(11,12,4,2,'#0a0a0a'); px(17,12,4,2,'#0a0a0a'); px(12,13,2,1,'#FFD60A'); px(18,13,2,1,'#FFD60A'); }
+ if(has('rangerHelm')){ px(7,1,18,6,'#C8D0D8'); px(9,2,14,4,'#B8C0C8'); px(7,6,18,2,'#8a96a0'); px(9,10,14,4,'#C8D0D8'); px(10,11,12,2,'#E8F0F8'); px(11,11,4,1,'#3a5a8a'); px(17,11,4,1,'#3a5a8a'); px(12,12,2,1,'#E63946'); px(18,12,2,1,'#E63946'); }
 
  px(8,5,16,15,body); px(10,3,12,4,body); px(7,8,3,8,body); px(22,8,3,8,body);
 
- if(has('ninjaHood')){
-   px(9, 0, 14, 3, '#0a0a0a'); px(8, 2, 3, 3, '#0a0a0a'); px(21, 2, 3, 3, '#0a0a0a');
-   px(7, 5, 2, 8, '#0a0a0a'); px(23, 5, 2, 8, '#0a0a0a');
-   px(10, 15, 12, 3, '#0a0a0a');
-   px(9, 10, 14, 1, '#0a0a0a'); px(9, 14, 14, 1, '#0a0a0a');
- }
- if(!has('ninjaHood') && !has('blondSpikyHair')){
-   px(9,2,3,2,body); px(13,1,4,2,body); px(18,2,3,2,body);
- }
- if(has('blondSpikyHair')){
-   const hairColor = '#FFD60A'; const hairBright = '#FFE85C';
-   px(11, 0, 4, 3, hairColor); px(12, -1, 2, 2, hairBright);
-   px(7, 1, 3, 3, hairColor); px(8, 0, 2, 2, hairBright);
-   px(22, 1, 3, 3, hairColor); px(22, 0, 2, 2, hairBright);
-   px(14, -1, 3, 3, hairColor); px(15, -2, 1, 2, hairBright);
-   px(18, 0, 2, 3, hairColor);
-   px(5, 3, 2, 4, hairColor); px(25, 3, 2, 4, hairColor);
-   px(9, 6, 14, 2, '#1a3a7a'); px(14, 6, 4, 2, '#C8D0D8'); px(15, 7, 2, 1, '#0a0a0a');
- }
- if(!has('blondSpikyHair')){
-   px(7,7,18,3,hb); px(22,8,6,2,hb);
-   if(has('headbandLong')){ px(27,10,2,6,hb);px(28,14,2,3,hb); }
-   if(has('hairRibbon')){ px(5,7,3,2,hb); px(6,9,2,2,hb); }
-   px(5,8,3,3,hb);
- }
+ if(has('ninjaHood')){ px(9, 0, 14, 3, '#0a0a0a'); px(8, 2, 3, 3, '#0a0a0a'); px(21, 2, 3, 3, '#0a0a0a'); px(7, 5, 2, 8, '#0a0a0a'); px(23, 5, 2, 8, '#0a0a0a'); px(10, 15, 12, 3, '#0a0a0a'); px(9, 10, 14, 1, '#0a0a0a'); px(9, 14, 14, 1, '#0a0a0a'); }
+ if(!has('ninjaHood') && !has('blondSpikyHair')){ px(9,2,3,2,body); px(13,1,4,2,body); px(18,2,3,2,body); }
+ if(has('blondSpikyHair')){ const hairColor = '#FFD60A'; const hairBright = '#FFE85C'; px(11, 0, 4, 3, hairColor); px(12, -1, 2, 2, hairBright); px(7, 1, 3, 3, hairColor); px(8, 0, 2, 2, hairBright); px(22, 1, 3, 3, hairColor); px(22, 0, 2, 2, hairBright); px(14, -1, 3, 3, hairColor); px(15, -2, 1, 2, hairBright); px(18, 0, 2, 3, hairColor); px(5, 3, 2, 4, hairColor); px(25, 3, 2, 4, hairColor); px(9, 6, 14, 2, '#1a3a7a'); px(14, 6, 4, 2, '#C8D0D8'); px(15, 7, 2, 1, '#0a0a0a'); }
+ if(!has('blondSpikyHair')){ px(7,7,18,3,hb); px(22,8,6,2,hb); if(has('headbandLong')){ px(27,10,2,6,hb);px(28,14,2,3,hb); } if(has('hairRibbon')){ px(5,7,3,2,hb); px(6,9,2,2,hb); } px(5,8,3,3,hb); }
  if(has('whiteMask')){ px(9,9,14,5,'#e8e2d0'); }
 
  if(has('goldMask')){
@@ -1499,87 +1362,28 @@ function drawSkin(ctx,skin,size=48,frame=0){
    // нарисовано выше
  } else {
    px(10,11,12,6,has('whiteMask')?'#e8e2d0':sk);
-   if(has('animeEyes')){
-     px(10,11,5,4,'#ffffff');px(17,11,5,4,'#ffffff');
-     px(11,12,3,3,'#FFE500');px(18,12,3,3,'#FFE500');
-     px(12,13,2,2,'#0A0A0A');px(19,13,2,2,'#0A0A0A');
-     px(11,12,1,1,'#ffffff');px(18,12,1,1,'#ffffff');
-   } else if(has('animeEyesSoft')){
-     px(10,11,4,4,'#ffffff');px(17,11,4,4,'#ffffff');
-     px(11,12,2,3,'#FFD60A');px(18,12,2,3,'#FFD60A');
-     px(11,12,2,2,'#0A0A0A');px(18,12,2,2,'#0A0A0A');
-     px(12,12,1,1,'#ffffff');px(19,12,1,1,'#ffffff');
-   } else if(has('glowEyes')){
-     px(10,12,4,2,'#FF0033');px(17,12,4,2,'#FF0033');
-     px(11,12,2,2,'#ffffff');px(18,12,2,2,'#ffffff');
-   } else if(has('hudEyes')){
-     px(10,11,4,4,'#000');px(17,11,4,4,'#000');
-     px(11,12,1,3,'#00E5FF');px(13,12,1,3,'#00E5FF');
-     px(18,12,1,3,'#00E5FF');px(20,12,1,3,'#00E5FF');
-   } else {
-     px(11,12,4,3,ey);px(17,12,4,3,ey);
-     px(12,12,2,2,'#0A0A0A');px(18,12,2,2,'#0A0A0A');
-   }
-   if(!has('whiteMask')&&!has('goldMask')&&!has('santaBeard')){
-     if(!has('ninjaHood')){ px(10,16,12,2,body); }
-   }
+   if(has('animeEyes')){ px(10,11,5,4,'#ffffff');px(17,11,5,4,'#ffffff'); px(11,12,3,3,'#FFE500');px(18,12,3,3,'#FFE500'); px(12,13,2,2,'#0A0A0A');px(19,13,2,2,'#0A0A0A'); px(11,12,1,1,'#ffffff');px(18,12,1,1,'#ffffff'); }
+   else if(has('animeEyesSoft')){ px(10,11,4,4,'#ffffff');px(17,11,4,4,'#ffffff'); px(11,12,2,3,'#FFD60A');px(18,12,2,3,'#FFD60A'); px(11,12,2,2,'#0A0A0A');px(18,12,2,2,'#0A0A0A'); px(12,12,1,1,'#ffffff');px(19,12,1,1,'#ffffff'); }
+   else if(has('glowEyes')){ px(10,12,4,2,'#FF0033');px(17,12,4,2,'#FF0033'); px(11,12,2,2,'#ffffff');px(18,12,2,2,'#ffffff'); }
+   else if(has('hudEyes')){ px(10,11,4,4,'#000');px(17,11,4,4,'#000'); px(11,12,1,3,'#00E5FF');px(13,12,1,3,'#00E5FF'); px(18,12,1,3,'#00E5FF');px(20,12,1,3,'#00E5FF'); }
+   else { px(11,12,4,3,ey);px(17,12,4,3,ey); px(12,12,2,2,'#0A0A0A');px(18,12,2,2,'#0A0A0A'); }
+   if(!has('whiteMask')&&!has('goldMask')&&!has('santaBeard')){ if(!has('ninjaHood')){ px(10,16,12,2,body); } }
  }
-
- if(has('whiskers')){
-   px(9, 13, 3, 1, '#3a2a1a'); px(9, 14, 3, 1, '#3a2a1a'); px(9, 15, 3, 1, '#3a2a1a');
-   px(20, 13, 3, 1, '#3a2a1a'); px(20, 14, 3, 1, '#3a2a1a'); px(20, 15, 3, 1, '#3a2a1a');
- }
- if(has('leafProtector')){
-   px(12, 6, 8, 3, '#C8D0D8'); px(13, 7, 6, 1, '#8a96a0');
-   px(15, 6, 2, 3, '#0a0a0a'); px(14, 7, 1, 1, '#0a0a0a'); px(17, 7, 1, 1, '#0a0a0a');
-   px(9, 6, 3, 2, '#1a3a7a'); px(20, 6, 4, 2, '#1a3a7a');
- }
- if(has('narutoHeadband')){
-   px(22, 8, 4, 2, '#1a3a7a'); px(26, 10, 2, 4, '#1a3a7a'); px(27, 14, 2, 3, '#1a3a7a');
- }
- if(has('rangerStar')){
-   px(14, 19, 4, 1, '#FFD60A'); px(15, 18, 2, 3, '#FFD60A');
-   px(13, 20, 6, 1, '#FFD60A'); px(15, 21, 2, 1, '#FFD60A');
- }
- if(has('cyberGlasses')){
-   px(9,10,6,4,'#00E5FF'); px(16,10,6,4,'#00E5FF');
-   px(10,11,4,2,'#001824'); px(17,11,4,2,'#001824');
-   px(15,11,1,2,'#00E5FF');
-   px(9,10,6,1,'#00FFFF'); px(16,10,6,1,'#00FFFF');
- }
+ if(has('whiskers')){ px(9, 13, 3, 1, '#3a2a1a'); px(9, 14, 3, 1, '#3a2a1a'); px(9, 15, 3, 1, '#3a2a1a'); px(20, 13, 3, 1, '#3a2a1a'); px(20, 14, 3, 1, '#3a2a1a'); px(20, 15, 3, 1, '#3a2a1a'); }
+ if(has('leafProtector')){ px(12, 6, 8, 3, '#C8D0D8'); px(13, 7, 6, 1, '#8a96a0'); px(15, 6, 2, 3, '#0a0a0a'); px(14, 7, 1, 1, '#0a0a0a'); px(17, 7, 1, 1, '#0a0a0a'); px(9, 6, 3, 2, '#1a3a7a'); px(20, 6, 4, 2, '#1a3a7a'); }
+ if(has('narutoHeadband')){ px(22, 8, 4, 2, '#1a3a7a'); px(26, 10, 2, 4, '#1a3a7a'); px(27, 14, 2, 3, '#1a3a7a'); }
+ if(has('rangerStar')){ px(14, 19, 4, 1, '#FFD60A'); px(15, 18, 2, 3, '#FFD60A'); px(13, 20, 6, 1, '#FFD60A'); px(15, 21, 2, 1, '#FFD60A'); }
+ if(has('cyberGlasses')){ px(9,10,6,4,'#00E5FF'); px(16,10,6,4,'#00E5FF'); px(10,11,4,2,'#001824'); px(17,11,4,2,'#001824'); px(15,11,1,2,'#00E5FF'); px(9,10,6,1,'#00FFFF'); px(16,10,6,1,'#00FFFF'); }
 
  px(8,18,16,3,sc);
  if(has('scarfLong')){ px(24,19,4,2,sc);px(26,21,3,3,sc);px(27,24,2,3,sc); }
- if(has('scarfAnimated')){
-   for(let i=0;i<5;i++){const off=Math.sin(frame*.3+i*.7)*2;
-     px(24+i*1.5,18+Math.round(off),2,2,sc);
-     if(i>1) px(23+i*1.5,16+Math.round(off),2,2,'#FFD60A');}
- }
+ if(has('scarfAnimated')){ for(let i=0;i<5;i++){const off=Math.sin(frame*.3+i*.7)*2; px(24+i*1.5,18+Math.round(off),2,2,sc); if(i>1) px(23+i*1.5,16+Math.round(off),2,2,'#FFD60A');} }
  if(has('kasaHat')){ px(4,3,24,3,'#8c6a3a');px(7,0,18,3,'#a7855a');px(10,1,12,1,'#8c6a3a');px(15,3,2,2,'#4d3a2a'); }
+ if(has('santaHat')){ px(4,1,24,4,'#E63946'); px(6,0,20,2,'#E63946'); px(4,5,24,2,'#FFFFFF'); px(22,2,4,3,'#FFFFFF'); px(10,1,4,2,'#FFD60A'); }
+ if(has('santaBeard')){ px(9,14,14,7,'#FFFFFF'); px(10,20,12,2,'#E8E8E8'); px(12,17,8,1,'#CCCCCC'); px(12,19,8,1,'#CCCCCC'); }
 
- if(has('santaHat')){
-   px(4,1,24,4,'#E63946'); px(6,0,20,2,'#E63946');
-   px(4,5,24,2,'#FFFFFF'); px(22,2,4,3,'#FFFFFF');
-   px(10,1,4,2,'#FFD60A');
- }
- if(has('santaBeard')){
-   px(9,14,14,7,'#FFFFFF'); px(10,20,12,2,'#E8E8E8');
-   px(12,17,8,1,'#CCCCCC'); px(12,19,8,1,'#CCCCCC');
- }
-
- if(has('particles')){
-   for(let i=0;i<4;i++){const a=frame*.15+i*1.6;
-     const x=Math.round(16+Math.cos(a)*10),y=Math.round(16+Math.sin(a)*10);
-     px(x,y,2,2,i%2?'#FFD60A':'#FF0033');}
- }
- if(has('snowParticles')){
-   const positions = [[4,4],[26,6],[3,18],[27,20],[7,28],[25,28]];
-   for(let i=0;i<positions.length;i++){
-     const p = positions[i];
-     if((frame + i) % 3 < 2){ px(p[0], p[1], 2, 2, '#FFFFFF'); }
-     else { px(p[0], p[1], 2, 2, '#7AC8FF'); }
-   }
- }
+ if(has('particles')){ for(let i=0;i<4;i++){const a=frame*.15+i*1.6; const x=Math.round(16+Math.cos(a)*10),y=Math.round(16+Math.sin(a)*10); px(x,y,2,2,i%2?'#FFD60A':'#FF0033');} }
+ if(has('snowParticles')){ const positions = [[4,4],[26,6],[3,18],[27,20],[7,28],[25,28]]; for(let i=0;i<positions.length;i++){ const p = positions[i]; if((frame + i) % 3 < 2){ px(p[0], p[1], 2, 2, '#FFFFFF'); } else { px(p[0], p[1], 2, 2, '#7AC8FF'); } } }
 
  ctx.restore();
 }
@@ -1610,9 +1414,6 @@ function renderSkins(){
  });
 }
 
-/* =========================================================
-   SETTINGS
-   ========================================================= */
 function renderSettings(){
  $('#soundSwitch').classList.toggle('on',data.sound);
  $('#vibrateSwitch').classList.toggle('on',data.vibrate);
@@ -1630,9 +1431,6 @@ $('#resetBtn').addEventListener('click',async()=>{
  await Storage.reset();renderDaily();renderBoosts();renderSkins();renderAchievements();renderSettings();renderDailyQuest();renderWanderer();renderWinterCard();renderStarsShop();refreshTop();toast('Прогресс сброшен');
 });
 
-/* =========================================================
-   GAME ENGINE
-   ========================================================= */
 const canvas=$('#gameCanvas'),ctx=canvas.getContext('2d',{alpha:false});
 let W=360,H=560,DPR=1,lastFrame=0,raf=0;
 const BIOMES=[
@@ -1643,27 +1441,13 @@ const BIOMES=[
  {name:'Лунная ночь',start:800,bg:'#080a17',accent:'#ffd60a',platform:'#e9c94a',glow:'#fff0a0',type:'moon'}
 ];
 function difficulty(score){ return Math.min(1, score / 800); }
-function platformGap(score){
-  const d = difficulty(score);
-  return rand(lerp(62, 78, d), lerp(88, 130, d));
-}
+function platformGap(score){ const d = difficulty(score); return rand(lerp(62, 78, d), lerp(88, 130, d)); }
 function platformTypeRates(score){
   const d = difficulty(score);
-  return {
-    break:    lerp(0.00, 0.13, d),
-    moving:   lerp(0.03, 0.18, d),
-    spring:   lerp(0.14, 0.10, d),
-    vanish:   lerp(0.00, 0.06, d),
-    coinRate: lerp(0.65, 0.50, d),
-    enemyRate:lerp(0.02, 0.14, d),
-    spikeRate:lerp(0.00, 0.10, d),
-    hazardRate:lerp(0.00, 0.10, d)
-  };
+  return { break: lerp(0.00,0.13,d), moving: lerp(0.03,0.18,d), spring: lerp(0.14,0.10,d), vanish: lerp(0.00,0.06,d),
+    coinRate: lerp(0.65,0.50,d), enemyRate: lerp(0.02,0.14,d), spikeRate: lerp(0.00,0.10,d), hazardRate: lerp(0.00,0.10,d) };
 }
-const JUMP_VELOCITY = -640;
-const SPRING_VELOCITY = -940;
-const GRAVITY = 1450;
-
+const JUMP_VELOCITY = -640; const SPRING_VELOCITY = -940; const GRAVITY = 1450;
 const game={
  running:false,paused:false,over:false,world:0,camera:0,shake:0,biomeFade:0,
  player:{x:0,y:0,vx:0,vy:0,w:28,h:32,face:1,frame:0,invuln:0},
@@ -1671,8 +1455,7 @@ const game={
  score:0,peak:0,combo:1,comboTimer:0,runCoins:0,runJumps:0,runKills:0,
  time:0,startedAt:0,lastBiome:-1,scrollSpeed:0,held:{left:false,right:false},touchX:null,
  boss:null,bossMilestone:0,lastScoreCheck:0,
- lives:1, coinMult:1, scoreMult:1,
- whistlePlayed: false
+ lives:1, coinMult:1, scoreMult:1, whistlePlayed: false
 };
 const run={get score(){return game.score},get jumps(){return game.runJumps},get speedAchievement(){return game.score>=500 && now()-game.startedAt<=60000},get streakKills(){return game.runKills}};
 function currentBiome(m=game.score){let b=0;for(let i=0;i<BIOMES.length;i++)if(m>=BIOMES[i].start)b=i;return b}
@@ -1687,10 +1470,7 @@ function resizeCanvas(){
 window.addEventListener('resize',resizeCanvas);
 if(window.ResizeObserver)new ResizeObserver(resizeCanvas).observe(canvas);
 
-function updateLivesHUD(){
- $('#livesCount').textContent = game.lives;
-}
-
+function updateLivesHUD(){ $('#livesCount').textContent = game.lives; }
 function consumeBoosts(){
  game.lives = 1 + (hasBoost('life1') ? 1 : 0) + (data.ownerLivesBonus || 0);
  const activeSkin = SKIN_MAP[data.activeSkin];
@@ -1699,30 +1479,22 @@ function consumeBoosts(){
  game.scoreMult = hasBoost('score2') ? 2 : 1;
  $('#boostCoinTag').hidden = game.coinMult === 1;
  $('#boostScoreTag').hidden = game.scoreMult === 1;
- if(game.coinMult > 1) $('#boostCoinTag').hidden = false;
- if(game.scoreMult > 1) $('#boostScoreTag').hidden = false;
  $('#boostCoinTag').textContent = game.coinMult === 2 ? '×2' : `×${game.coinMult}`;
  updateLivesHUD();
- if(data.activeBoosts.length){
-   data.activeBoosts = [];
-   Storage.save();
-   renderBoosts();
- }
+ if(data.activeBoosts.length){ data.activeBoosts = []; Storage.save(); renderBoosts(); }
 }
 function resetGame(){
  game.camera=0;game.score=0;game.peak=0;game.combo=1;game.comboTimer=0;game.runCoins=0;game.runJumps=0;game.runKills=0;game.time=0;game.startedAt=now();game.lastBiome=0;game.shake=0;game.particles=[];game.coins=[];game.enemies=[];game.hazards=[];game.boss=null;game.bossMilestone=0;game.lastScoreCheck=0;
  game.whistlePlayed = false;
  game.player={x:W/2-14,y:H-110,vx:0,vy:-560,w:28,h:32,face:1,frame:0,invuln:0};
  game.platforms=[{x:W/2-42,y:H-48,w:84,h:12,type:'normal',vx:0,alive:true}];
- let y=H-125;
- while(y>-H){addPlatform(y);y-=platformGap(0)}
+ let y=H-125; while(y>-H){addPlatform(y);y-=platformGap(0)}
  for(let i=0;i<18;i++)game.stars.push({x:rand(0,W),y:rand(0,H),r:rand(1,2),a:rand(.2,.8)});
  consumeBoosts();
 }
 function addPlatform(y){
  const rates = platformTypeRates(game.score);
- const r = Math.random();
- let type = 'normal';
+ const r = Math.random(); let type = 'normal';
  if(r < rates.break) type = 'break';
  else if(r < rates.break + rates.moving) type = 'moving';
  else if(r < rates.break + rates.moving + rates.spring) type = 'spring';
@@ -1730,13 +1502,9 @@ function addPlatform(y){
  const d = difficulty(game.score);
  const wBase = lerp(70, 50, d);
  const w = type === 'spring' ? Math.min(60, wBase) : rand(wBase, wBase + 22);
- const p = {
-   x: rand(5, Math.max(6, W - w - 5)),
-   y, w, h: 10, type,
+ const p = { x: rand(5, Math.max(6, W - w - 5)), y, w, h: 10, type,
    vx: type === 'moving' ? rand(35, 75) * (Math.random() < .5 ? -1 : 1) : 0,
-   alive: true, phase: rand(0, 6),
-   spike: Math.random() < rates.spikeRate && type === 'normal'
- };
+   alive: true, phase: rand(0, 6), spike: Math.random() < rates.spikeRate && type === 'normal' };
  game.platforms.push(p);
  if(Math.random() < rates.coinRate) game.coins.push({x:p.x+p.w/2-6, y:y-24, r:7, taken:false, phase:rand(0,6)});
  if(Math.random() < rates.enemyRate && game.score > 80 && type === 'normal' && !p.spike){
@@ -1756,37 +1524,34 @@ function startGame(){
 function gameOver(){
  if(!game.running)return;
  if(game.lives > 1){
-   game.lives--;
-   updateLivesHUD();
-   game.shake = 14;
-   game.combo = 1;
-   const p = game.player;
-   p.y = H * 0.35;
-   p.vy = -520;
-   p.vx = 0;
-   p.invuln = 2.0;
+   game.lives--; updateLivesHUD();
+   game.shake = 14; game.combo = 1;
+   const p = game.player; p.y = H * 0.35; p.vy = -520; p.vx = 0; p.invuln = 2.0;
    AudioFX.win();vibrate(60);
    toast(`Жизнь использована! Осталось: ${game.lives - 1}`);
    game.platforms.push({x:W/2-42,y:p.y+80,w:84,h:10,type:'normal',vx:0,alive:true});
    return;
  }
- if(!game.whistlePlayed){
-   game.whistlePlayed = true;
-   AudioFX.fallWhistle();
-   vibrate([50,30,50,30,80]);
- }
+ if(!game.whistlePlayed){ game.whistlePlayed = true; AudioFX.fallWhistle(); vibrate([50,30,50,30,80]); }
  game.running=false;game.over=true;game.paused=false;
  MusicPlayer.play('menu');
+ /* КУБКИ: 1 кубок за каждые 100м */
+ const runTrophies = Math.floor(game.score / 100);
+ if(runTrophies > 0){
+   data.seasonTrophies = (data.seasonTrophies || 0) + runTrophies;
+   data.seasonBestScore = Math.max(data.seasonBestScore || 0, game.score);
+   data.bestScoreAllTime = Math.max(data.bestScoreAllTime || 0, game.score);
+ }
  data.best=Math.max(data.best,game.score);data.games++;Storage.save();
  checkAchievements();
  if(game.score >= 200) trackQuest('height200', 1);
  trackQuest('games3', 1);
- /* Добавляем забег в локальный рейтинг */
- addRunToLeaderboard(game.score, data.activeSkin, game.runCoins);
+ /* ОТПРАВКА В ГЛОБАЛЬНЫЙ РЕЙТИНГ */
+ LeaderboardAPI.submitScore(game.score, data.seasonTrophies).catch(()=>{});
  setTimeout(() => { AudioFX.gameOver(); }, 400);
  burst(game.player.x+14,game.player.y+15,'#E63946',18);
  $('#overlayTitle').textContent='GAME OVER';
- $('#overlayText').innerHTML=`Высота: <b style="color:var(--yellow)">${game.score} м</b><br>Монеты: <b style="color:var(--yellow)">${game.runCoins}</b><br>Рекорд: ${data.best} м`;
+ $('#overlayText').innerHTML=`Высота: <b style="color:var(--yellow)">${game.score} м</b>${runTrophies>0?` · <b style="color:var(--yellow)">+${runTrophies} 🏆</b>`:''}<br>Монеты: <b style="color:var(--yellow)">${game.runCoins}</b><br>Рекорд: ${data.best} м`;
  $('#startBtn').textContent='ЕЩЁ РАЗ';$('#gameOverlay').classList.remove('hidden');
  $('#boostCoinTag').hidden = true;
  $('#boostScoreTag').hidden = true;
@@ -1806,21 +1571,12 @@ function setMove(dir,on){game.held[dir]=on}
  ['pointerup','pointercancel','pointerleave'].forEach(ev=>b.addEventListener(ev,()=>setMove(dir,false)));
 });
 canvas.addEventListener('pointerdown',e=>{game.touchX=e.clientX;canvas.setPointerCapture?.(e.pointerId)});
-canvas.addEventListener('pointermove',e=>{
- if(game.touchX==null||!game.running)return;
- const dx=e.clientX-game.touchX;
- if(Math.abs(dx)>3){game.held.left=dx<0;game.held.right=dx>0}
-});
+canvas.addEventListener('pointermove',e=>{ if(game.touchX==null||!game.running)return; const dx=e.clientX-game.touchX; if(Math.abs(dx)>3){game.held.left=dx<0;game.held.right=dx>0} });
 ['pointerup','pointercancel','lostpointercapture'].forEach(ev=>canvas.addEventListener(ev,()=>{game.touchX=null;game.held.left=false;game.held.right=false}));
 window.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='a')game.held.left=true;if(e.key==='ArrowRight'||e.key==='d')game.held.right=true;if(e.key==='Escape')togglePause()});
 window.addEventListener('keyup',e=>{if(e.key==='ArrowLeft'||e.key==='a')game.held.left=false;if(e.key==='ArrowRight'||e.key==='d')game.held.right=false});
 
-function loop(ts){
- if(!game.running||game.paused)return;
- const dt=Math.min(.033,(ts-lastFrame)/1000||.016);lastFrame=ts;
- update(dt);render();
- raf=requestAnimationFrame(loop);
-}
+function loop(ts){ if(!game.running||game.paused)return; const dt=Math.min(.033,(ts-lastFrame)/1000||.016);lastFrame=ts; update(dt);render(); raf=requestAnimationFrame(loop); }
 function update(dt){
  game.time+=dt;
  const p=game.player,oldY=p.y;
@@ -1835,16 +1591,7 @@ function update(dt){
    if(!plat.alive)continue;
    const prevBottom=oldY+p.h,nowBottom=p.y+p.h;
    if(prevBottom<=plat.y+3&&nowBottom>=plat.y&&p.x+p.w>plat.x+3&&p.x<plat.x+plat.w-3){
-    if(plat.spike && p.invuln<=0){
-      plat.spike = false;
-      game.shake = 10;
-      p.vy = -450;
-      p.invuln = 0.9;
-      game.combo = 1;
-      AudioFX.hit();vibrate(70);
-      burst(plat.x + plat.w/2, plat.y, '#FFD60A', 10);
-      continue;
-    }
+    if(plat.spike && p.invuln<=0){ plat.spike = false; game.shake = 10; p.vy = -450; p.invuln = 0.9; game.combo = 1; AudioFX.hit();vibrate(70); burst(plat.x + plat.w/2, plat.y, '#FFD60A', 10); continue; }
     if(plat.type==='break'){plat.alive=false;burst(plat.x+plat.w/2,plat.y,'#E63946',7)}
     if(plat.type==='vanish'){plat.alive=false}
     const boost=plat.type==='spring'? SPRING_VELOCITY : JUMP_VELOCITY;
@@ -1878,10 +1625,7 @@ function update(dt){
  game.coins=game.coins.filter(o=>o.y<H+30&&!o.taken);
  game.enemies=game.enemies.filter(o=>o.y<H+40&&o.alive);
  game.hazards=game.hazards.filter(o=>o.y<H+40);
- while(Math.min(...game.platforms.map(o=>o.y))>-20){
-   const topY = Math.min(...game.platforms.map(o=>o.y));
-   addPlatform(topY - platformGap(game.score));
- }
+ while(Math.min(...game.platforms.map(o=>o.y))>-20){ const topY = Math.min(...game.platforms.map(o=>o.y)); addPlatform(topY - platformGap(game.score)); }
  if(p.y>H+30)gameOver();
  const b=currentBiome(game.score);
  if(b!==game.lastBiome){game.lastBiome=b;game.biomeFade=1;if(!data.biomesVisited.includes(b)){data.biomesVisited.push(b);checkAchievements();Storage.save()}toast(`${BIOMES[b].name}`)}
@@ -1929,16 +1673,9 @@ function drawPlatform(p,b){
    if(p.spike){
      ctx.fillStyle='#FFD60A';
      const spikes = Math.max(2, Math.floor(p.w / 18));
-     for(let i=0;i<spikes;i++){
-       const sx = p.x + 8 + i * (p.w - 16) / Math.max(1, spikes - 1) - 4;
-       ctx.fillRect(sx, p.y - 7, 8, 4);
-       ctx.fillRect(sx + 2, p.y - 10, 4, 3);
-     }
+     for(let i=0;i<spikes;i++){ const sx = p.x + 8 + i * (p.w - 16) / Math.max(1, spikes - 1) - 4; ctx.fillRect(sx, p.y - 7, 8, 4); ctx.fillRect(sx + 2, p.y - 10, 4, 3); }
      ctx.fillStyle='#E63946';
-     for(let i=0;i<spikes;i++){
-       const sx = p.x + 8 + i * (p.w - 16) / Math.max(1, spikes - 1) - 1;
-       ctx.fillRect(sx, p.y - 9, 2, 2);
-     }
+     for(let i=0;i<spikes;i++){ const sx = p.x + 8 + i * (p.w - 16) / Math.max(1, spikes - 1) - 1; ctx.fillRect(sx, p.y - 9, 2, 2); }
    }
  }
  if(p.type==='break'){ctx.fillStyle='#35151a';ctx.fillRect(p.x,p.y,p.w,p.h);ctx.fillStyle='#a72c38';ctx.fillRect(p.x,p.y,p.w,4);ctx.strokeStyle='#ff7777';ctx.beginPath();ctx.moveTo(p.x+p.w*.45,p.y+1);ctx.lineTo(p.x+p.w*.55,p.y+6);ctx.lineTo(p.x+p.w*.42,p.y+9);ctx.stroke()}
@@ -1978,6 +1715,7 @@ $('#startBtn').textContent='НАЧАТЬ ЗАБЕГ';
 
 injectIcons();
 $('#topCoinIcon').innerHTML=icon('coin');
+$('#topTrophyIcon').innerHTML=icon('trophyTop');
 $('#livesIcon').innerHTML=icon('heart');
 $('#leftBtn').innerHTML=icon('arrowLeft');
 $('#rightBtn').innerHTML=icon('arrowRight');
@@ -1986,6 +1724,7 @@ updateLivesHUD();
 
 async function boot(){
  await Storage.load();
+ checkSeasonReset();
  refreshTop();renderDaily();renderBoosts();renderSkins();renderAchievements();renderSettings();
  renderDailyQuest();renderWanderer();renderWinterCard();updateDailyBadge();renderStarsShop();
  resizeCanvas();drawAttract();
