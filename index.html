@@ -373,6 +373,23 @@ main{height:calc(100% - 56px);position:relative;overflow:hidden}
      <div class="subtle" style="font-size:11px;margin-top:8px">Кубки даются только за высоту: 1 кубок = 100 м. Сбрасываются каждый сезон (раз в 30 дней).</div>
     </div>
    </div>
+      <h1 class="pixel-title" style="margin-top:20px"><span data-ic="gear"></span>НАСТРОЙКИ</h1>
+   <div class="panel">
+    <div class="row settings-row"><div><strong>Звуковые эффекты</strong><div class="subtle">Прыжки, монеты, рулетка</div></div><button class="switch" id="soundSwitch" aria-label="Звук"><i></i></button></div>
+    <div class="row settings-row"><div><strong>Фоновая музыка</strong><div class="subtle">Спокойный чиптюн-луп</div></div><button class="switch" id="musicSwitch" aria-label="Музыка"><i></i></button></div>
+    <div class="row settings-row"><div><strong>Вибрация</strong><div class="subtle">Тактильная отдача</div></div><button class="switch" id="vibrateSwitch" aria-label="Вибрация"><i></i></button></div>
+   </div>
+   <h2 class="pixel-title"><span data-ic="ticket"></span>ПРОМОКОД</h2>
+   <div class="panel">
+    <div class="subtle">Введи код и получи награду. Каждый код — одноразовый.</div>
+    <div class="promo-row">
+     <input class="promo-input" id="promoInput" placeholder="ВВЕДИ КОД" maxlength="20" autocomplete="off" autocapitalize="characters">
+     <button class="promo-btn" id="promoBtn">ОК</button>
+    </div>
+    <div class="promo-msg" id="promoMsg"></div>
+   </div>
+   <div class="panel"><div class="stat">ПРОГРЕСС</div><p class="subtle">Данные хранятся в Telegram CloudStorage, если оно доступно, иначе — локально на устройстве.</p><div class="row"><span class="subtle">Версия 3.1.1 • NINJA RISE</span><button class="pixel-btn ghost" id="resetBtn">СБРОСИТЬ</button></div></div>
+   <div class="panel"><div class="stat">КАК ИГРАТЬ</div><p class="subtle">Ниндзя автоматически прыгает при касании платформ. Перемещайся влево и вправо, собирай монеты. Не падай за нижнюю границу!</p></div>
   </section>
   <section class="screen" id="screen-settings">
    <h1 class="pixel-title"><span data-ic="gear"></span>НАСТРОЙКИ</h1>
