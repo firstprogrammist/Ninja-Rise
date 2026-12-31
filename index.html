@@ -213,6 +213,23 @@ main{height:calc(100% - 56px);position:relative;overflow:hidden}
 .boost-card .boost-buy:disabled{opacity:.4;filter:grayscale(.8)}
 .boost-card.owned{border-color:var(--yellow);box-shadow:0 0 10px #FFD60A33}
 .boost-card.owned .boost-buy{background:linear-gradient(180deg,#ffe45c,#d99b00);border-color:#fff0a0;color:#231708;box-shadow:0 3px 0 #785100;opacity:1;filter:none}
+/* Профиль */
+.profile-hero{display:flex;align-items:center;gap:14px;margin-bottom:14px}
+.profile-avatar{width:80px;height:80px;background:#0b0b0b;border:2px solid var(--yellow);display:grid;place-items:center;flex-shrink:0}
+.profile-info{flex:1;min-width:0}
+.profile-name{font-size:18px;color:#fff;margin-bottom:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.profile-rank{font:8px var(--pixel);color:var(--yellow);margin-bottom:6px;letter-spacing:.5px}
+.profile-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:12px}
+.profile-stat{background:#1c1416;border:1px solid #4a252c;padding:10px}
+.profile-stat-label{font:7px var(--pixel);color:var(--muted);margin-bottom:6px;letter-spacing:.5px}
+.profile-stat-val{font:11px var(--pixel);color:var(--yellow)}
+.rank-progress{padding:12px;background:#1c1416;border:1px solid #4a252c}
+.rank-progress-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.rank-progress-title{font:8px var(--pixel);color:var(--muted)}
+.rank-progress-next{font:8px var(--pixel);color:var(--yellow)}
+.rank-bar{height:14px;background:#090909;border:1px solid #4c292b;overflow:hidden;position:relative}
+.rank-bar>i{height:100%;display:block;background:linear-gradient(90deg,var(--red),var(--yellow));width:0;transition:width .4s}
+.rank-bar-label{position:absolute;inset:0;display:grid;place-items:center;font:7px var(--pixel);color:#fff;text-shadow:1px 1px 0 #000}
 @media(min-height:800px){.game-wrap{min-height:580px}.game-hud{margin-top:8px}}
 @media(max-width:360px){.pixel-title{font-size:9px}.nav-item .nav-label{font-size:5px}.hud-chip{font-size:7px;min-width:65px}.hud-btn{font-size:7px;min-width:65px}.box-choice strong{font-size:6px}.promo-btn{font-size:7px;padding:8px 10px}.coin-hud .coin-num{font-size:11px}.coin-hud svg{width:20px;height:20px}}
 </style>
@@ -279,6 +296,25 @@ main{height:calc(100% - 56px);position:relative;overflow:hidden}
     <div class="progress"><i id="questProgressBar" style="width:0%"></i></div>
     <div class="quest-row"><span class="quest-progress-text" id="questProgressText">0 / 0</span><button class="pixel-btn gold" id="questClaimBtn" style="min-height:36px;padding:8px 14px;font-size:8px">ЗАБРАТЬ</button></div>
    </div>
+
+   <!-- РЕКЛАМА-НАГРАДЫ -->
+   <h2 class="pixel-title"><span data-ic="video"></span>НАГРАДЫ ЗА РЕКЛАМУ</h2>
+   <div class="panel">
+    <div class="subtle" style="margin-bottom:10px">Смотри короткую рекламу и получай награды. Кулдаун — 60 секунд.</div>
+    <div class="boost-grid" id="adGrid">
+     <div class="boost-card" id="adAllBoosts">
+      <div class="boost-ic" data-ic="bolt"></div>
+      <div class="boost-info"><div class="boost-name">ВСЕ БУСТЫ РАЗОМ</div><div class="boost-desc">×2 монеты + ×2 очки + 1 жизнь на 1 забег</div></div>
+      <button class="boost-buy" style="background:linear-gradient(180deg,#ffe45c,#d99b00);border-color:#fff0a0;color:#231708;box-shadow:0 3px 0 #785100">▶ СМОТРЕТЬ</button>
+     </div>
+     <div class="boost-card" id="ad200Coins">
+      <div class="boost-ic" data-ic="boostCoins"></div>
+      <div class="boost-info"><div class="boost-name">+200 МОНЕТ</div><div class="boost-desc">Мгновенно за просмотр</div></div>
+      <button class="boost-buy" style="background:linear-gradient(180deg,#ffe45c,#d99b00);border-color:#fff0a0;color:#231708;box-shadow:0 3px 0 #785100">▶ СМОТРЕТЬ</button>
+     </div>
+    </div>
+   </div>
+
    <h2 class="pixel-title"><span data-ic="star"></span>КУПИТЬ МОНЕТЫ ЗА ЗВЁЗДЫ</h2>
    <div class="panel">
     <div class="subtle" style="margin-bottom:10px">Оплата через Telegram Stars — безопасно и быстро.</div>
@@ -307,6 +343,37 @@ main{height:calc(100% - 56px);position:relative;overflow:hidden}
    <div class="panel"><div class="row"><div><div class="stat">АКТИВНЫЙ ОБРАЗ</div><div id="activeSkinName" style="font-size:20px;color:var(--yellow)">Классический ниндзя</div></div><div id="activeSkinPreview"></div></div><div class="subtle">Выбирай открытые скины. Новые выпадают из боксов.</div></div>
    <div class="card-grid" id="skinGrid"></div>
   </section>
+  <section class="screen" id="screen-profile">
+   <h1 class="pixel-title"><span data-ic="ninja"></span>ПРОФИЛЬ</h1>
+   <div class="panel">
+    <div class="profile-hero">
+     <div class="profile-avatar" id="profileAvatar"></div>
+     <div class="profile-info">
+      <div class="profile-name" id="profileName">Ниндзя</div>
+      <div class="profile-rank" id="profileRank">НОВИЧОК</div>
+      <div class="subtle" style="font-size:12px" id="profileSub">Сезон #1</div>
+     </div>
+    </div>
+   </div>
+   <div class="profile-grid">
+    <div class="profile-stat"><div class="profile-stat-label">РЕКОРД СЕЗОНА</div><div class="profile-stat-val" id="profSeasonBest">0 м</div></div>
+    <div class="profile-stat"><div class="profile-stat-label">ВСЕГО ЗАБЕГОВ</div><div class="profile-stat-val" id="profGames">0</div></div>
+    <div class="profile-stat"><div class="profile-stat-label">КУБКИ СЕЗОНА</div><div class="profile-stat-val" id="profTrophies">0</div></div>
+    <div class="profile-stat"><div class="profile-stat-label">ВСЕГО МОНЕТ</div><div class="profile-stat-val" id="profCoins">0</div></div>
+    <div class="profile-stat"><div class="profile-stat-label">СКИНОВ ОТКРЫТО</div><div class="profile-stat-val" id="profSkins">0 / 20</div></div>
+    <div class="profile-stat"><div class="profile-stat-label">ДОСТИЖЕНИЙ</div><div class="profile-stat-val" id="profAch">0 / 18</div></div>
+   </div>
+   <div class="panel">
+    <div class="rank-progress">
+     <div class="rank-progress-head">
+      <span class="rank-progress-title">ПРОГРЕСС РАНГА</span>
+      <span class="rank-progress-next" id="rankNextLabel">—</span>
+     </div>
+     <div class="rank-bar"><i id="rankBarFill"></i><span class="rank-bar-label" id="rankBarLabel">0 / 50</span></div>
+     <div class="subtle" style="font-size:11px;margin-top:8px">Кубки даются только за высоту: 1 кубок = 100 м. Сбрасываются каждый сезон (раз в 30 дней).</div>
+    </div>
+   </div>
+  </section>
   <section class="screen" id="screen-settings">
    <h1 class="pixel-title"><span data-ic="gear"></span>НАСТРОЙКИ</h1>
    <div class="panel">
@@ -323,7 +390,7 @@ main{height:calc(100% - 56px);position:relative;overflow:hidden}
     </div>
     <div class="promo-msg" id="promoMsg"></div>
    </div>
-   <div class="panel"><div class="stat">ПРОГРЕСС</div><p class="subtle">Данные хранятся в Telegram CloudStorage, если оно доступно, иначе — локально на устройстве.</p><div class="row"><span class="subtle">Версия 3.0.0 • NINJA RISE</span><button class="pixel-btn ghost" id="resetBtn">СБРОСИТЬ</button></div></div>
+   <div class="panel"><div class="stat">ПРОГРЕСС</div><p class="subtle">Данные хранятся в Telegram CloudStorage, если оно доступно, иначе — локально на устройстве.</p><div class="row"><span class="subtle">Версия 3.1.0 • NINJA RISE</span><button class="pixel-btn ghost" id="resetBtn">СБРОСИТЬ</button></div></div>
    <div class="panel"><div class="stat">КАК ИГРАТЬ</div><p class="subtle">Ниндзя автоматически прыгает при касании платформ. Перемещайся влево и вправо, собирай монеты. Не падай за нижнюю границу!</p></div>
   </section>
  </main>
@@ -332,7 +399,7 @@ main{height:calc(100% - 56px);position:relative;overflow:hidden}
   <button class="nav-item" data-tab="daily"><span class="dot-badge" id="dailyBadge"></span><span class="nav-icon" data-ic="nav_daily"></span><span class="nav-label">ВХОД</span></button>
   <button class="nav-item" data-tab="achievements"><span class="nav-icon" data-ic="nav_ach"></span><span class="nav-label">НАГРАДЫ</span></button>
   <button class="nav-item" data-tab="skins"><span class="nav-icon" data-ic="nav_skins"></span><span class="nav-label">СКИНЫ</span></button>
-  <button class="nav-item" data-tab="settings"><span class="nav-icon" data-ic="nav_set"></span><span class="nav-label">ОПЦИИ</span></button>
+  <button class="nav-item" data-tab="profile"><span class="nav-icon" data-ic="nav_profile"></span><span class="nav-label">ПРОФИЛЬ</span></button>
  </nav>
 
  <div class="modal-backdrop" id="chancesModal"><div class="modal-card"><h3>ШАНСЫ БОКСОВ</h3><div id="chancesBody"></div><button class="pixel-btn gold" id="chancesClose" style="margin-top:14px">ЗАКРЫТЬ</button></div></div>
@@ -363,6 +430,7 @@ const ICONS = {
   gift: `<svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="2" y="6" width="12" height="8" fill="#E63946"/><rect x="1" y="4" width="14" height="3" fill="#FFD60A"/><rect x="7" y="4" width="2" height="10" fill="#0A0A0A"/><rect x="5" y="2" width="2" height="3" fill="#FFD60A"/><rect x="9" y="2" width="2" height="3" fill="#FFD60A"/><rect x="4" y="7" width="2" height="5" fill="#ff7b55"/></svg>`,
   dice: `<svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="2" y="2" width="12" height="12" fill="#FFD60A"/><rect x="3" y="3" width="10" height="10" fill="#E63946"/><rect x="5" y="5" width="2" height="2" fill="#0A0A0A"/><rect x="9" y="5" width="2" height="2" fill="#0A0A0A"/><rect x="7" y="7" width="2" height="2" fill="#0A0A0A"/><rect x="5" y="9" width="2" height="2" fill="#0A0A0A"/><rect x="9" y="9" width="2" height="2" fill="#0A0A0A"/></svg>`,
   bolt: `<svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="8" y="1" width="4" height="4" fill="#FFD60A"/><rect x="6" y="4" width="5" height="3" fill="#FFD60A"/><rect x="4" y="6" width="6" height="3" fill="#FFD60A"/><rect x="5" y="8" width="6" height="3" fill="#FFD60A"/><rect x="3" y="10" width="4" height="5" fill="#FFD60A"/><rect x="6" y="12" width="4" height="3" fill="#FFD60A"/></svg>`,
+  video: `<svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="1" y="4" width="10" height="8" fill="#E63946"/><rect x="11" y="6" width="4" height="4" fill="#E63946"/><rect x="4" y="6" width="4" height="4" fill="#FFD60A"/><rect x="5" y="6" width="1" height="4" fill="#0A0A0A"/><rect x="3" y="3" width="2" height="2" fill="#FFD60A"/><rect x="7" y="3" width="2" height="2" fill="#FFD60A"/></svg>`,
   star: `<svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="7" y="1" width="2" height="3" fill="#FFD60A"/><rect x="5" y="4" width="6" height="2" fill="#FFD60A"/><rect x="3" y="6" width="10" height="2" fill="#FFD60A"/><rect x="5" y="8" width="6" height="2" fill="#FFD60A"/><rect x="4" y="10" width="3" height="3" fill="#FFD60A"/><rect x="9" y="10" width="3" height="3" fill="#FFD60A"/><rect x="7" y="5" width="2" height="3" fill="#fff0a0"/></svg>`,
   starSmall: `<svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="7" y="2" width="2" height="2" fill="#231708"/><rect x="5" y="4" width="6" height="2" fill="#231708"/><rect x="4" y="6" width="8" height="2" fill="#231708"/><rect x="5" y="8" width="6" height="2" fill="#231708"/><rect x="4" y="10" width="3" height="3" fill="#231708"/><rect x="9" y="10" width="3" height="3" fill="#231708"/></svg>`,
   ticket: `<svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="1" y="5" width="14" height="6" fill="#FFD60A"/><rect x="2" y="6" width="12" height="4" fill="#E63946"/><rect x="4" y="7" width="2" height="2" fill="#FFD60A"/><rect x="7" y="7" width="2" height="2" fill="#FFD60A"/><rect x="10" y="7" width="2" height="2" fill="#FFD60A"/><rect x="0" y="7" width="1" height="2" fill="#0A0A0A"/><rect x="15" y="7" width="1" height="2" fill="#0A0A0A"/></svg>`,
@@ -377,6 +445,7 @@ const ICONS = {
   nav_daily: `<svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="2" y="4" width="12" height="10" fill="#FFD60A"/><rect x="2" y="4" width="12" height="3" fill="#E63946"/><rect x="7" y="4" width="2" height="10" fill="#0A0A0A"/><rect x="5" y="2" width="2" height="3" fill="#E63946"/><rect x="9" y="2" width="2" height="3" fill="#E63946"/></svg>`,
   nav_ach: `<svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="4" y="1" width="8" height="7" fill="#FFD60A"/><rect x="2" y="2" width="2" height="4" fill="#FFD60A"/><rect x="12" y="2" width="2" height="4" fill="#FFD60A"/><rect x="6" y="8" width="4" height="2" fill="#FFC300"/><rect x="5" y="10" width="6" height="2" fill="#E63946"/><rect x="4" y="12" width="8" height="2" fill="#E63946"/></svg>`,
   nav_skins: `<svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="3" y="4" width="10" height="8" fill="#0A0A0A"/><rect x="3" y="4" width="10" height="2" fill="#E63946"/><rect x="5" y="7" width="2" height="2" fill="#FFD60A"/><rect x="9" y="7" width="2" height="2" fill="#FFD60A"/><rect x="11" y="5" width="3" height="1" fill="#E63946"/></svg>`,
+  nav_profile: `<svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="6" y="1" width="4" height="4" fill="#FFD60A"/><rect x="5" y="5" width="6" height="2" fill="#FFD60A"/><rect x="3" y="8" width="10" height="3" fill="#E63946"/><rect x="4" y="11" width="8" height="3" fill="#E63946"/><rect x="7" y="2" width="2" height="2" fill="#E63946"/></svg>`,
   nav_set: `<svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="6" y="1" width="4" height="3" fill="#FFD60A"/><rect x="6" y="12" width="4" height="3" fill="#FFD60A"/><rect x="1" y="6" width="3" height="4" fill="#FFD60A"/><rect x="12" y="6" width="3" height="4" fill="#FFD60A"/><rect x="4" y="4" width="8" height="8" fill="#FFD60A"/><rect x="6" y="6" width="4" height="4" fill="#0A0A0A"/></svg>`,
   ach_jump: `<svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="6" y="9" width="4" height="5" fill="#FFD60A"/><rect x="4" y="11" width="8" height="2" fill="#FFD60A"/><rect x="6" y="2" width="4" height="2" fill="#E63946"/><rect x="7" y="4" width="2" height="4" fill="#E63946"/><rect x="5" y="4" width="2" height="2" fill="#E63946"/><rect x="9" y="4" width="2" height="2" fill="#E63946"/></svg>`,
   ach_leaf: `<svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="7" y="12" width="2" height="3" fill="#4d7a2a"/><rect x="5" y="4" width="6" height="2" fill="#62c77b"/><rect x="4" y="6" width="8" height="2" fill="#62c77b"/><rect x="5" y="8" width="6" height="2" fill="#62c77b"/><rect x="6" y="10" width="4" height="2" fill="#4d7a2a"/><rect x="7" y="6" width="2" height="6" fill="#2a4a1a"/></svg>`,
@@ -419,6 +488,7 @@ const pick = a => a[Math.floor(Math.random()*a.length)];
 const now = () => Date.now();
 const DAY = 86400000;
 const WANDERER_COOLDOWN = 10 * 60 * 1000;
+const AD_COOLDOWN = 60 * 1000;
 const tg = window.Telegram?.WebApp || null;
 
 if (tg) {
@@ -440,7 +510,12 @@ const FIREBASE_CONFIG = {
 };
 
 /* =========================================================
-   LEADERBOARD API
+   MONETAG ZONE ID (замени на свой из кабинета Monetag)
+   ========================================================= */
+const MONETAG_ZONE_ID = 'ВАШ_ZONE_ID';
+
+/* =========================================================
+   LEADERBOARD API — ИСПРАВЛЕННЫЙ submitScore (max-логика)
    ========================================================= */
 const LeaderboardAPI = {
   base() {
@@ -487,6 +562,19 @@ const LeaderboardAPI = {
       console.warn('submitScore error', e);
     }
   },
+  async fetchTop(tab) {
+    const branch = tab === 'trophies' ? 'trophies' : 'height';
+    const field = tab === 'trophies' ? 'trophies' : 'score';
+    try {
+      const res = await fetch(`${this.base()}/${branch}.json`);
+      const json = await res.json();
+      if (!json) return [];
+      const arr = Object.values(json);
+      arr.sort((a, b) => (b[field] || 0) - (a[field] || 0));
+      return arr.slice(0, 10);
+    } catch(e) { console.warn('fetchTop error', e); return []; }
+  }
+};
 
 /* =========================================================
    SKINS (20)
@@ -554,6 +642,10 @@ function getRank(trophies) {
   let r = RANKS[0];
   for (const rank of RANKS) if (trophies >= rank.need) r = rank;
   return r;
+}
+function getNextRank(trophies) {
+  for (const rank of RANKS) if (trophies < rank.need) return rank;
+  return null;
 }
 
 const ACHIEVEMENTS = [
@@ -638,12 +730,12 @@ const DEFAULT = {
  dailyQuest: null,
  ownerLivesBonus: 0,
  ownerPromoLastClaim: 0,
- /* КУБКИ и СЕЗОНЫ */
  seasonNumber: 1,
  seasonTrophies: 0,
  seasonBestScore: 0,
  bestScoreAllTime: 0,
  lastSeasonReset: 0,
+ lastAdTs: 0,
  playerName: null,
  playerId: null
 };
@@ -664,7 +756,6 @@ const Storage = {
   if(!SKINS.some(s=>s.id===data.activeSkin && data.unlocked.includes(s.id)))data.activeSkin='classic';
   const u = tg?.initDataUnsafe?.user;
   if(u){ data.playerId = u.id; data.playerName = u.first_name || u.username || ('Ninja' + u.id); }
-  // миграция
   if(!data.bestScoreAllTime) data.bestScoreAllTime = data.best || 0;
  },
  save(){
@@ -684,9 +775,6 @@ const Storage = {
  }
 };
 
-/* =========================================================
-   SEASON RESET
-   ========================================================= */
 function checkSeasonReset() {
   const nowMs = Date.now();
   const last = data.lastSeasonReset || 0;
@@ -704,9 +792,6 @@ function checkSeasonReset() {
   }
 }
 
-/* =========================================================
-   AUDIO
-   ========================================================= */
 let audioCtx=null;
 const AudioFX = {
  init(){try{audioCtx ||= new (window.AudioContext||window.webkitAudioContext)();audioCtx.resume?.()}catch(e){}},
@@ -828,14 +913,12 @@ function setTab(tab){
  if(tab==='skins')renderSkins();
  if(tab==='achievements')renderAchievements();
  if(tab==='daily'){renderDaily();renderBoosts();renderDailyQuest();renderWanderer();renderWinterCard();updateDailyBadge();renderStarsShop();}
+ if(tab==='profile')renderProfile();
  if(tab==='settings')renderSettings();
  if(tab==='game')requestAnimationFrame(resizeCanvas);
  AudioFX.click();
- if(!game.running){
-   if(tab === 'game') MusicPlayer.play('menu');
- } else {
-   if(tab === 'game') MusicPlayer.play('game');
- }
+ if(!game.running){ if(tab === 'game') MusicPlayer.play('menu'); }
+ else { if(tab === 'game') MusicPlayer.play('game'); }
 }
 $$('.nav-item').forEach(btn=>btn.addEventListener('click',()=>setTab(btn.dataset.tab)));
 
@@ -899,6 +982,68 @@ $('#claimDaily').addEventListener('click',()=>{
  data.streak++;const reward=DAILY_REWARDS[(data.streak-1)%7];
  data.lastClaim=now();addCoins(reward);checkAchievements();AudioFX.win();vibrate(30);
  toast(`Серия ${data.streak} дней: +${reward} монет`);renderDaily();Storage.save();updateDailyBadge();
+});
+
+/* =========================================================
+   РЕКЛАМА MONETAG
+   ========================================================= */
+function canShowAd() {
+  return now() - (data.lastAdTs || 0) >= AD_COOLDOWN;
+}
+function markAdShown() {
+  data.lastAdTs = now();
+  Storage.save();
+}
+async function showRewardedAd(onReward) {
+  // Monetag TG SDK — точный API может отличаться; подставь из кабинета Monetag
+  const sdk = window.monetag || window.MonetagTGSDK || null;
+  if (!sdk || MONETAG_ZONE_ID === 'ВАШ_ZONE_ID') {
+    toast('Реклама недоступна');
+    return;
+  }
+  try {
+    // Универсальная попытка: некоторые SDK используют .showRewarded({zoneId}),
+    // другие — createAdHandler(zoneId)(). Возьмём первую доступную.
+    let result;
+    if (typeof sdk.showRewarded === 'function') {
+      result = await sdk.showRewarded({ zoneId: MONETAG_ZONE_ID });
+    } else if (typeof sdk.createAdHandler === 'function') {
+      const handler = sdk.createAdHandler(MONETAG_ZONE_ID);
+      result = await handler();
+    } else {
+      throw new Error('Unknown SDK');
+    }
+    const rewarded = result && (result.status === 'rewarded' || result.rewarded || result.ok);
+    if (rewarded) {
+      onReward();
+    } else {
+      toast('Досмотри рекламу до конца');
+    }
+  } catch (e) {
+    console.warn('ad error', e);
+    toast('Не удалось показать рекламу');
+  }
+}
+$('#adAllBoosts').addEventListener('click', async () => {
+  if (!canShowAd()) { toast('Подожди немного'); return; }
+  await showRewardedAd(() => {
+    markAdShown();
+    ['coin2','score2','life1'].forEach(id => {
+      if (!data.activeBoosts.includes(id)) data.activeBoosts.push(id);
+    });
+    Storage.save(); renderBoosts();
+    AudioFX.win(); confetti(); vibrate([20,30,20]);
+    toast('Все бусты активированы!');
+  });
+});
+$('#ad200Coins').addEventListener('click', async () => {
+  if (!canShowAd()) { toast('Подожди немного'); return; }
+  await showRewardedAd(() => {
+    markAdShown();
+    addCoins(200);
+    AudioFX.coin(); vibrate([15,25,15]);
+    toast('+200 монет!');
+  });
 });
 
 function renderStarsShop(){
@@ -1255,6 +1400,54 @@ $$('.lb-tab').forEach(tab => tab.addEventListener('click', () => {
 }));
 
 /* =========================================================
+   ПРОФИЛЬ
+   ========================================================= */
+function renderProfile(){
+ const curRank = getRank(data.seasonTrophies || 0);
+ const nextRank = getNextRank(data.seasonTrophies || 0);
+ const trophies = data.seasonTrophies || 0;
+
+ $('#profileName').textContent = data.playerName || 'Ниндзя';
+ $('#profileRank').textContent = curRank.name.toUpperCase();
+ $('#profileRank').style.color = curRank.color;
+ $('#profileSub').textContent = `Сезон #${data.seasonNumber || 1} · Ранг: ${curRank.name}`;
+
+ // Аватар — текущий скин
+ const avatar = $('#profileAvatar');
+ avatar.innerHTML = '';
+ const c = document.createElement('canvas'); c.width = 64; c.height = 64;
+ drawSkin(c.getContext('2d'), SKIN_MAP[data.activeSkin] || SKINS[0], 64, 0);
+ c.style.width = '64px'; c.style.height = '64px'; c.style.imageRendering = 'pixelated';
+ avatar.appendChild(c);
+
+ $('#profSeasonBest').textContent = fmtNum(data.seasonBestScore || 0) + ' м';
+ $('#profGames').textContent = fmtNum(data.games || 0);
+ $('#profTrophies').textContent = fmtNum(trophies);
+ $('#profCoins').textContent = fmtNum(data.totalCoins || 0);
+ $('#profSkins').textContent = `${data.unlocked.length} / ${SKINS.length}`;
+ $('#profAch').textContent = `${data.achievements.length} / ${ACHIEVEMENTS.length}`;
+
+ // Прогресс до следующего ранга
+ const bar = $('#rankBarFill');
+ const label = $('#rankBarLabel');
+ const nextLbl = $('#rankNextLabel');
+ if(nextRank){
+   const start = curRank.need;
+   const end = nextRank.need;
+   const pct = Math.min(100, ((trophies - start) / (end - start)) * 100);
+   bar.style.width = pct + '%';
+   label.textContent = `${fmtNum(trophies)} / ${fmtNum(end)} 🏆`;
+   nextLbl.textContent = `→ ${nextRank.name}`;
+   nextLbl.style.color = nextRank.color;
+ } else {
+   bar.style.width = '100%';
+   label.textContent = `${fmtNum(trophies)} 🏆`;
+   nextLbl.textContent = '★ МАКС. РАНГ';
+   nextLbl.style.color = '#ff9a39';
+ }
+}
+
+/* =========================================================
    BOXES
    ========================================================= */
 function rollRarity(boxId){
@@ -1539,7 +1732,6 @@ function gameOver(){
  if(!game.whistlePlayed){ game.whistlePlayed = true; AudioFX.fallWhistle(); vibrate([50,30,50,30,80]); }
  game.running=false;game.over=true;game.paused=false;
  MusicPlayer.play('menu');
- /* КУБКИ: 1 кубок за каждые 100м */
  const runTrophies = Math.floor(game.score / 100);
  if(runTrophies > 0){
    data.seasonTrophies = (data.seasonTrophies || 0) + runTrophies;
@@ -1550,7 +1742,6 @@ function gameOver(){
  checkAchievements();
  if(game.score >= 200) trackQuest('height200', 1);
  trackQuest('games3', 1);
- /* ОТПРАВКА В ГЛОБАЛЬНЫЙ РЕЙТИНГ */
  LeaderboardAPI.submitScore(game.score, data.seasonTrophies).catch(()=>{});
  setTimeout(() => { AudioFX.gameOver(); }, 400);
  burst(game.player.x+14,game.player.y+15,'#E63946',18);
